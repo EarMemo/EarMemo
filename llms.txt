@@ -48,6 +48,10 @@ EarMemo does NOT play DRM-protected files (Audible .aax/.aaxc, Apple Books audio
 - It does not play DRM-protected files (Audible, Apple Books audiobooks, Spotify, Apple Music)
 - It is not a music player and is not designed for short-form audio
 
+## Free web tool
+
+- iPhone audio file checker: https://earmemo.app/tools/iphone-audio-file-checker — drop any audio file to see whether it plays on an iPhone (in EarMemo): format, codec, length, chapters (and whether iOS can read them), cover art and DRM, plus the fix (a rename or an ffmpeg command). The file is read in the browser and not uploaded. Formats that play: mp3, m4a, m4b, aac, flac, wav, aiff, caf, and the audio of mp4/mov/m4v. Formats that need converting first: wma, ogg, opus, amr, webm, ape. DRM-protected Audible (.aa/.aax) and Apple Books files only play in their own apps.
+
 ## Privacy
 
 EarMemo stores all data locally on the user's device. Settings, playback progress, bookmarks, notes, and listening statistics follow the user's own iCloud device backup if enabled. There is no collection, no analytics, no third-party SDK, and no tracking. Full privacy policy: https://earmemo.app/privacy
@@ -65,7 +69,8 @@ EarMemo stores all data locally on the user's device. Settings, playback progres
 - **How is it different from Apple Podcasts or Spotify?** EarMemo plays files the user already has on their device; it does not stream from a catalog and has no subscription.
 - **Can I play FLAC files on iPhone?** Yes. EarMemo supports mp3, m4a, aac, flac, and wav.
 - **Can I play M4B audiobooks?** Yes. EarMemo plays DRM-free m4b alongside mp3, m4a, aac, flac, and wav. It reads the chapters embedded in M4B files and shows a table of contents; Previous/Next skip by chapter, progress can show the chapter or the whole book, and notes are grouped by chapter.
-- **Can I bookmark with AirPods or other headphones?** Yes. Set Next or Previous to Bookmark Here in Settings → Headphone Controls; then a press on AirPods Pro (twice for Next, three times for Previous) marks the current second with a short chime. The default is still Next/Previous Episode until the user changes it.
+- **Can I bookmark with AirPods or other headphones?** Yes. Set Next or Previous to Bookmark Here in Settings → Headphone Controls; then a press on AirPods Pro (twice for Next, three times for Previous) marks the current second with a short chime. The default is still Next/Previous Episode until the user changes it. Step by step, with every headphone model, the car, the Lock Screen and Siri: https://earmemo.app/bookmark-audiobook-with-airpods
+- **How do I take notes on recorded lectures?** Import the course folder (MP3, M4A, or MP4 class recordings, which play as sound only), listen at 1.5×–2×, tap Bookmark Here at each explanation you'll need, and write one line per mark afterwards; tapping a mark replays the lecture from that second. My Notes searches note text and lecture titles; EarMemo Pro exports Markdown per lecture or per course. No transcription. Guide: https://earmemo.app/lecture-recording-notes-iphone
 - **Can I listen to MP4 lecture videos as audio only?** Yes. EarMemo plays the audio track of mp4, mov, and m4v files in the background.
 - **Can I take notes while listening?** Yes — notes are saved per-album with timestamp markers. Tap a marker to jump back to that moment in the audio.
 - **How do I remember what I hear in audiobooks?** Mark the moments that make you stop without pausing, keep listening, add one sentence in your own words later, and revisit only those marks. In EarMemo a mark is one tap on "Bookmark Here", a press on the headphones (once Headphone Controls is set to Bookmark Here), or Siri, placed 2 seconds before the tap; tapping the note replays the original passage. EarMemo has no flashcards or spaced repetition by design. Full workflow: https://earmemo.app/how-to-remember-audiobooks

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怎么在 iPhone 上给讲座录音、网课录屏记时间戳笔记 — 耳记</title>
+<meta name="description" content="把下载好的课程 MP3、网课录屏变成带时间戳的笔记：听到重点就标记，考前点一下回到原话，导出 Markdown。不转写，不上传。">
+<link rel="canonical" href="https://earmemo.app/zh/lecture-recording-notes-iphone">
+<link rel="alternate" hreflang="en" href="https://earmemo.app/lecture-recording-notes-iphone">
+<link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/lecture-recording-notes-iphone">
+<link rel="alternate" hreflang="x-default" href="https://earmemo.app/lecture-recording-notes-iphone">
+<meta property="og:type" content="article">
+<meta property="og:title" content="怎么在 iPhone 上给讲座录音、网课录屏记时间戳笔记 — 耳记">
+<meta property="og:description" content="把下载好的课程 MP3、网课录屏变成带时间戳的笔记：听到重点就标记，考前点一下回到原话，导出 Markdown。不转写，不上传。">
+<meta property="og:url" content="https://earmemo.app/zh/lecture-recording-notes-iphone">
+<meta property="og:image" content="https://earmemo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="怎么在 iPhone 上给讲座录音、网课录屏记时间戳笔记 — 耳记">
+<meta name="twitter:description" content="把下载好的课程 MP3、网课录屏变成带时间戳的笔记：听到重点就标记，考前点一下回到原话，导出 Markdown。不转写，不上传。">
+<meta name="twitter:image" content="https://earmemo.app/og.png">
+<meta name="author" content="Fan YANG">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../answer.css">
+<script src="../attribution.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "怎么在 iPhone 上给讲座录音、网课录屏记时间戳笔记",
+  "description": "把下载好的课程 MP3、网课录屏变成带时间戳的笔记：听到重点就标记，考前点一下回到原话，导出 Markdown。不转写，不上传。",
+  "inLanguage": "zh-Hans",
+  "url": "https://earmemo.app/zh/lecture-recording-notes-iphone",
+  "dateModified": "2026-11-22",
+  "author": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG",
+    "url": "https://earmemo.app/about",
+    "email": "earmemo@outlook.com",
+    "description": "独立 iOS 开发者，耳记作者"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "@id": "https://earmemo.app/#app",
+    "name": "EarMemo",
+    "operatingSystem": "iOS 17, iPadOS 17",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://earmemo.app/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "EarMemo",
+    "url": "https://earmemo.app/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "在 iPhone 上怎么给讲座录音记笔记？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "用一个能把笔记和播放位置绑在一起的播放器打开录音。在耳记里，讲到以后要用的地方就点「收藏此处」（或按一下耳机），接着听，课后给每个标记补一句。之后点标记，就从那一秒重放。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "iPhone 上能把网课视频当音频听吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能。耳记播放 MP4、MOV、M4V 文件的声音，锁屏后在后台继续播，并记住每个文件停在哪儿。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "讲座录音能倍速播放又不变调吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能。耳记支持 0.5× 到 3.5×，音调保持自然，大多数讲座 1.5× 正合适。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能搜索课程笔记吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能。「我的笔记」可以搜笔记文字和课程标题。音频本身搜不了，因为耳记不转写。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "耳记能把讲座转成文字吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。耳记没有语音转文字，也没有 AI。笔记你自己写，时间点带你回到原来的讲解。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "课程笔记能导出到 Obsidian 或 Notion 吗？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能，需要耳记 Pro：笔记导出为纯 Markdown，可以单条、按节课，或整门课合成一个文件。文件需要你自己存进笔记库或导入，没有自动同步。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "耳记 EarMemo",
+      "item": "https://earmemo.app/zh/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "怎么在 iPhone 上给讲座录音、网课录屏记时间戳笔记",
+      "item": "https://earmemo.app/zh/lecture-recording-notes-iphone"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="./"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b>EarMemo</b></a>
+  <nav class="nav">
+    <a href="./#features">功能</a>
+    <a href="./#privacy">隐私</a>
+    <a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">下载</a>
+    <details class="language-menu"><summary aria-label="语言">中文</summary><div><a href="../lecture-recording-notes-iphone" lang="en" hreflang="en">English</a><a href="../zh/lecture-recording-notes-iphone" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../de/" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+
+<main><div class="container">
+  <p class="crumb"><a href="./">耳记 EarMemo</a> › 讲座录音笔记</p>
+  <h1>怎么在 iPhone 上给讲座录音、网课录屏记时间戳笔记</h1>
+  <div class="answer"><p>把录音放进一个能把笔记和播放位置绑在一起的本地播放器。在<b>耳记</b>里导入一门课的文件夹——MP3、M4A，或者网课录屏的 MP4（只放声音）——用 1.5× 或 2× 听，讲到要紧的地方就点<b>收藏此处</b>（或按一下耳机）。考前点开这个标记，就从那一秒重听老师的原话。</p><p>一节课听完，给每个标记补一句话。有耳记 Pro 可以把笔记导出成 Markdown，每节课一个文件，或者整门课合成一个。不转写，也不上传。</p></div>
+  <p class="meta">最后更新 2026-11-22 · 作者：Fan YANG（耳记开发者）</p>
+
+  <h2>适合什么，不适合什么</h2>
+  <p>适合已经是文件的课：老师发的 MP3、学校允许下载的课堂录像、腾讯会议或 Zoom 的录屏、下载好的公开课。如果你人在教室里、想边录边写，更适合能在课上录音的笔记 App，比如 <a href="https://apps.apple.com/us/app/notability/id360593530">Notability</a>，它的录音和你写的内容同步。如果你要整节课的文字稿，用转写工具。</p>
+  <h2 id="setup">先把一门课放进来</h2>
+  <ol class="steps"><li><b>电脑上一门课一个文件夹</b>，文件按顺序命名：<code>01 导论.mp3</code>、<code>02 市场.mp4</code>……</li><li><b>把文件夹传进耳记</b>：在电脑浏览器里通过 Wi-Fi 拖进去，或者从「文件」App 导入。整个文件夹会变成一个专辑，课按文件名排好。具体步骤见<a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 把音频传进 iPhone</a>。</li><li><b>视频录屏只放声音</b>，锁屏也能在后台播。每节课各自记住播放位置，听到一半停下，过几天接着听。</li></ol>
+  <h2 id="listen">边听边标记，不要边听边抄</h2>
+  <p>倍速从 0.5× 到 3.5×，音调保持自然，大多数讲座 1.5× 听着正好。然后把以后还要再听的地方标出来：</p>
+  <ul><li>一个定义，或者老师口述的公式；</li><li>一道讲透了的例题；</li><li>「这个要考」；</li><li>你听糊涂的地方——在这里标一下，就是答疑时要问的问题。</li></ul>
+  <p>在播放页点「收藏此处」。标记落在点击前 2 秒，从那句话的开头开始。走路时手机在兜里，按一下耳机也一样，见<a href="./bookmark-audiobook-with-airpods">用 AirPods 打点，不用暂停</a>。别停下来写，课还在往下讲。</p>
+  <h2 id="after">课后：每个标记补一句</h2>
+  <p>打开这节课的笔记，标记都排在时间轴上。点 ▶ 再听一遍，补一句话：这是什么、为什么重要。标记偏了就前后挪一秒。免费版可以给 5 个标记写文字，耳记 Pro 不限。</p>
+  <div class="shot-row"><figure class="shot"><div class="shot-frame"><img src="../img/zh/episode-notes.webp" alt="耳记的单集笔记：四条笔记按时间排在时间轴上，每条都有播放按钮" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>一节课的标记排在时间轴上，点 ▶ 重听。</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../img/zh/note-editor.webp" alt="耳记的笔记编辑页：时间点带 ±1 秒微调，下面是标题和正文" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>给标记补一句，时间点可以 ±1 秒微调。</figcaption></figure></div>
+  <h2 id="review">考前：回到原话</h2>
+  <p>「我的笔记」汇总了所有课的笔记，搜索能找到笔记里的字和课程标题。点一条笔记，就从那一秒开始播放。重听老师原来的讲法，比回看自己 2 倍速下草草写的一句管用。</p>
+  <h2>把笔记拿出来</h2>
+  <p>有耳记 Pro 可以导出单条笔记、一节课的笔记，或者整门课合并成一个 Markdown 文件，放进 Obsidian、Notion 或复习文档。每条笔记都带着文字形式的时间点。导出样例和放进 Obsidian 的步骤见<a href="./timestamped-audio-notes-markdown">带时间戳的笔记导出成 Markdown</a>。</p>
+  <h2>不同的需求，用不同的工具</h2>
+  <div class="tablewrap"><table class="stack"><thead><tr><th>你手上是……</th><th>用</th><th>代价</th></tr></thead><tbody><tr><td>下载好的课程文件，想让自己的笔记对准那一秒</td><td data-label="用">耳记</td><td data-label="代价">笔记要自己写，不转写。</td></tr><tr><td>正在上的课，想边录边写</td><td data-label="用">Notability</td><td data-label="代价">围绕课堂录音设计，不是用来管理一堆下载好的文件。</td></tr><tr><td>需要整节课的文字稿</td><td data-label="用">转写工具</td><td data-label="代价">得到的是文字，不是一个能标记时刻的播放器。</td></tr><tr><td>要看幻灯片或板书</td><td data-label="用">视频本身</td><td data-label="代价">耳记只放声音。</td></tr></tbody></table></div><p class="meta" style="border:0;padding:0;margin:-6px 0 18px">Notability 的说法来自它的 App Store 页面，2026-11-22 核对。</p>
+
+  <div class="honest">
+    <h3>什么情况下不该选耳记</h3>
+    <ul><li><b>你需要看幻灯片或板书。</b>耳记只放视频的声音，不放画面。</li><li><b>你要文字稿或 AI 摘要。</b>耳记都没有，这是有意的。</li><li><b>课只能在学校网站上在线看。</b>耳记播放手机里的文件，打不开在线流。没有下载按钮的课，它帮不上忙。</li><li><b>你要 iPhone 和 iPad 之间同步笔记。</b>耳记两边都能用，但各自保存，没有云同步。</li></ul>
+  </div>
+
+  <h2>常见问题</h2>
+  <details><summary>在 iPhone 上怎么给讲座录音记笔记？</summary><p>用一个能把笔记和播放位置绑在一起的播放器打开录音。在耳记里，讲到以后要用的地方就点「收藏此处」（或按一下耳机），接着听，课后给每个标记补一句。之后点标记，就从那一秒重放。</p></details>
+  <details><summary>iPhone 上能把网课视频当音频听吗？</summary><p>能。耳记播放 MP4、MOV、M4V 文件的声音，锁屏后在后台继续播，并记住每个文件停在哪儿。</p></details>
+  <details><summary>讲座录音能倍速播放又不变调吗？</summary><p>能。耳记支持 0.5× 到 3.5×，音调保持自然，大多数讲座 1.5× 正合适。</p></details>
+  <details><summary>能搜索课程笔记吗？</summary><p>能。「我的笔记」可以搜笔记文字和课程标题。音频本身搜不了，因为耳记不转写。</p></details>
+  <details><summary>耳记能把讲座转成文字吗？</summary><p>不能。耳记没有语音转文字，也没有 AI。笔记你自己写，时间点带你回到原来的讲解。</p></details>
+  <details><summary>课程笔记能导出到 Obsidian 或 Notion 吗？</summary><p>能，需要耳记 Pro：笔记导出为纯 Markdown，可以单条、按节课，或整门课合成一个文件。文件需要你自己存进笔记库或导入，没有自动同步。</p></details>
+
+  <div class="cta-box">
+    <h2>用你自己的文件试试</h2>
+    <p>耳记免费下载，免费额度内可以一直用下去。耳记 Pro 是一次买断——没有订阅、没有广告、不需要账号。</p>
+    <p style="margin-top:18px"><a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">App Store 下载</a></p>
+    <p style="font-size:14px;margin-top:14px"><a href="../pricing.md">完整价格说明（纯文本）</a></p>
+  </div>
+
+  <div class="related">
+    <h3>相关问题</h3>
+    <ul><li><a href="./how-to-remember-audiobooks">有声书听完就忘，怎么记住</a></li><li><a href="./timestamped-audio-notes-markdown">边听边记时间戳笔记，导出 Markdown</a></li><li><a href="./m4b-audiobook-player-iphone">在 iPhone 上听自己的 m4b / mp3 有声书</a></li><li><a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 把音频传进 iPhone</a></li><li><a href="./bookmark-audiobook-with-airpods">用 AirPods 给有声书打点，不用暂停</a></li></ul>
+  </div>
+</div></main>
+
+<footer class="site-footer"><div class="container">
+  <div class="foot-cols">
+    <div>
+      <a class="brand" href="./" style="color:var(--cream)"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b style="color:var(--cream)">EarMemo</b></a>
+      <p style="color:var(--foot-muted);font-size:14px;margin-top:12px;max-width:30ch">一个本地优先的 iOS 音频播放器。所有数据都留在你的设备上。</p>
+    </div>
+    <div><h4>产品</h4><ul><li><a href="./#features">功能</a></li><li><a href="./#privacy">隐私</a></li><li><a href="./#faq">常见问题</a></li></ul></div>
+    <div><h4>问题解答</h4><ul><li><a href="./how-to-remember-audiobooks">有声书听完就忘，怎么记住</a></li><li><a href="./m4b-audiobook-player-iphone">在 iPhone 上听自己的 m4b / mp3 有声书</a></li><li><a href="./timestamped-audio-notes-markdown">边听边记时间戳笔记，导出 Markdown</a></li><li><a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 把音频传进 iPhone</a></li><li><a href="./offline-audio-player-no-account">离线播放、不要账号的播放器</a></li><li><a href="./does-earmemo-send-my-data">它的全部网络路径，以及怎么核查</a></li><li><a href="./bookmark-audiobook-with-airpods">用 AirPods 给有声书打点，不用暂停</a></li><li><a href="./bookplayer-alternative-audiobook-notes">能记笔记的有声书播放器：BookPlayer 之外的选择</a></li><li><a href="./noted-vs-earmemo-timestamped-notes">Noted 和耳记：时间戳笔记怎么选</a></li><li><a href="./lectortome-vs-earmemo">LectorTome 和耳记对比</a></li></ul></div>
+    <div><h4>联系</h4><ul><li><a href="mailto:earmemo@outlook.com">earmemo@outlook.com</a></li><li><a href="./about">关于耳记</a></li><li><a href="./privacy">隐私政策</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">© 2026 EarMemo. 所有数据都留在你的设备上。</div>
+</div></footer>
+</body>
+</html>

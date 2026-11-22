@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Will This Audio File Play on iPhone? Free Checker (No Upload)</title>
+<meta name="description" content="Drop an MP3, M4B, WMA, OGG or any audio file to see whether it plays on iPhone, list its chapters, and get the fix if it doesn&#x27;t. Nothing is uploaded.">
+<link rel="canonical" href="https://earmemo.app/tools/iphone-audio-file-checker">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Will This Audio File Play on iPhone? Free Checker (No Upload)">
+<meta property="og:description" content="Drop an MP3, M4B, WMA, OGG or any audio file to see whether it plays on iPhone, list its chapters, and get the fix if it doesn&#x27;t. Nothing is uploaded.">
+<meta property="og:url" content="https://earmemo.app/tools/iphone-audio-file-checker">
+<meta property="og:image" content="https://earmemo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Will This Audio File Play on iPhone? Free Checker (No Upload)">
+<meta name="twitter:description" content="Drop an MP3, M4B, WMA, OGG or any audio file to see whether it plays on iPhone, list its chapters, and get the fix if it doesn&#x27;t. Nothing is uploaded.">
+<meta name="twitter:image" content="https://earmemo.app/og.png">
+<meta name="author" content="Fan YANG">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../answer.css">
+<script src="../attribution.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Will this audio file play on an iPhone?",
+  "description": "Drop an MP3, M4B, WMA, OGG or any audio file to see whether it plays on iPhone, list its chapters, and get the fix if it doesn't. Nothing is uploaded.",
+  "inLanguage": "en",
+  "url": "https://earmemo.app/tools/iphone-audio-file-checker",
+  "dateModified": "2026-11-22",
+  "author": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG",
+    "url": "https://earmemo.app/about",
+    "email": "earmemo@outlook.com",
+    "description": "Independent iOS developer, author of EarMemo"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Audio file formats on iPhone"
+  },
+  "mentions": {
+    "@type": "SoftwareApplication",
+    "@id": "https://earmemo.app/#app",
+    "name": "EarMemo",
+    "operatingSystem": "iOS 17, iPadOS 17",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://earmemo.app/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "EarMemo",
+    "url": "https://earmemo.app/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can an iPhone play M4B files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, if the M4B is DRM-free. Apple Books plays M4B files you add through a Mac or PC; a player app such as EarMemo, BookPlayer or Bound imports them straight from the Files app or over Wi-Fi. M4B audiobooks bought from Apple Books or Audible are DRM-protected and only play in those apps."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an iPhone play WMA files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "iOS has no Windows Media Audio decoder of its own. A few apps such as VLC bring their own, but most players, EarMemo included, need the file converted to M4A or MP3 first. The checker on this page writes the ffmpeg command for each file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can an iPhone play OGG or Opus files?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EarMemo does not import .ogg or .opus files, and Apple's own apps do not open them either. VLC can. Converting them to M4A takes one ffmpeg command per file, or one loop for a folder."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why don't my audiobook's chapters show up on iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The chapters are probably stored only in the Nero format, which iOS does not read. Rewriting them as a QuickTime chapter track with ffmpeg takes seconds and keeps the audio untouched; the checker tells you which format a file uses."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I play Audible .aax files outside the Audible app?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Audible files are DRM-protected and only play in the Audible app. The same goes for audiobooks bought in Apple Books."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my file uploaded when I check it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page reads the file in your browser tab with JavaScript and shows the result there. You can confirm it by loading the page, turning off Wi-Fi, and checking a file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the checker work on an iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the page in Safari, tap to choose files, and pick them from the Files app, including iCloud Drive and USB drives."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "EarMemo",
+      "item": "https://earmemo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Will this audio file play on an iPhone?",
+      "item": "https://earmemo.app/tools/iphone-audio-file-checker"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "iPhone audio file checker",
+  "url": "https://earmemo.app/tools/iphone-audio-file-checker",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Checks whether an audio file will play on an iPhone: format, codec, length, chapters, cover art and DRM, read locally in the browser.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="../"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b>EarMemo</b></a>
+  <nav class="nav">
+    <a href="../#features">Features</a>
+    <a href="../#privacy">Privacy</a>
+    <a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">Download</a>
+    <details class="language-menu"><summary aria-label="Language">English</summary><div><a href="../tools/iphone-audio-file-checker" lang="en" hreflang="en" aria-current="page">English</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../de/" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+
+<main><div class="container">
+  <p class="crumb"><a href="../">EarMemo</a> › Audio file checker</p>
+  <h1>Will this audio file play on an iPhone?</h1>
+  <div class="answer"><p>Most downloaded audio does: <b>MP3, M4A, M4B, AAC, FLAC, WAV and AIFF</b> play on an iPhone in EarMemo, with M4B and MP3 chapters. <b>WMA, OGG, Opus, AMR, WebM and APE</b> need converting first, and DRM-protected Audible or Apple Books files only play in their own apps.</p><p>Drop a file below to check it. The checker reads the file's headers in this browser tab, says what is inside, and gives the fix — usually a rename or one ffmpeg command.</p></div>
+  <p class="meta">Last updated 2026-11-22 · Written by Fan YANG, the developer of EarMemo.</p>
+
+  <div class="fc">
+    <label id="fc-drop" class="fc-drop" for="fc-input">
+      <input id="fc-input" type="file" multiple>
+      <span class="fc-drop-main"><b>Drop audio files here</b> or <span class="fc-choose">choose files</span></span>
+      <span class="fc-drop-sub">MP3, M4B, M4A, WMA, OGG, FLAC, WAV, ZIP… several at once is fine. On an iPhone, tap to pick from the Files app.</span>
+    </label>
+    <p class="fc-privacy">Files are read by this page, in this tab. Nothing is uploaded.</p>
+    <div id="fc-results" class="fc-results" aria-live="polite"></div>
+    <noscript><p class="fc-note">The checker needs JavaScript. The format table below answers the same question by hand.</p></noscript>
+  </div>
+  <script src="../tools/audio-check.js" defer></script>
+  <h2>Which formats play on an iPhone</h2>
+  <p>What decides it is the codec inside and whether the file is copy-protected — the extension only has to match. The verdicts below are for EarMemo; most iPhone players use the same Apple decoders, while apps such as VLC bring their own and open more.</p>
+  <div class="tablewrap"><table class="custom-hl"><thead><tr><th>Format</th><th>Extensions</th><th>Plays in EarMemo?</th><th>What to do</th></tr></thead><tbody><tr><td>MP3</td><td>.mp3</td><td>Yes</td><td>Chapters stored as ID3 chapter frames show up too.</td></tr><tr><td>AAC or Apple Lossless in MPEG-4</td><td>.m4a .m4b .mp4</td><td>Yes</td><td>M4B chapters show, unless they are stored only in the Nero format (see below).</td></tr><tr><td>FLAC</td><td>.flac</td><td>Yes</td><td>—</td></tr><tr><td>WAV, AIFF, CAF</td><td>.wav .aiff .caf</td><td>Yes</td><td>Uncompressed is certain; μ-law and ADPCM should play.</td></tr><tr><td>Raw AAC</td><td>.aac</td><td>Yes</td><td>—</td></tr><tr><td>Video</td><td>.mp4 .mov .m4v</td><td>Sound only</td><td>Plays the audio track, in the background.</td></tr><tr><td>MPEG Layer II</td><td>.mp2</td><td>Rename</td><td>Rename to .mp3; no conversion needed.</td></tr><tr><td>Ogg Vorbis, Opus</td><td>.ogg .opus</td><td>No</td><td>Convert to M4A.</td></tr><tr><td>Windows Media Audio</td><td>.wma</td><td>No</td><td>Convert to M4A.</td></tr><tr><td>AMR voice recordings</td><td>.amr</td><td>No</td><td>Convert to M4A.</td></tr><tr><td>WebM, Matroska</td><td>.webm .mka</td><td>No</td><td>Convert to M4A.</td></tr><tr><td>Monkey's Audio, WavPack, DSD</td><td>.ape .wv .dsf</td><td>No</td><td>Convert to FLAC to stay lossless.</td></tr><tr><td>Audible, Apple Books purchases</td><td>.aax .aa, protected .m4b</td><td>No</td><td>DRM: use the Audible or Apple Books app.</td></tr></tbody></table></div><p class="meta" style="border:0;padding:0;margin:-6px 0 18px">Tested 2026-11-22 with sample files through Apple's AVFoundation on a Mac (the framework iOS players use) and EarMemo's import list.</p>
+  <h2 id="chapters">Why audiobook chapters sometimes don't show</h2>
+  <p>An M4B can store chapters in two ways. iOS reads the QuickTime chapter track; it does not read chapters kept only in the older Nero <code>chpl</code> format. Those books play fine but show no chapters in EarMemo, Apple Books or most iPhone players. The checker tells you which kind a file has. Rewriting the chapters takes a few seconds and does not re-encode the audio:</p>
+  <pre><code>ffmpeg -i "book.m4b" -map 0:a -map "0:v?" -c copy "book-chapters.m4b"</code></pre>
+  <p>The <code>-map "0:v?"</code> part keeps the cover art if there is one. The quotes matter on a Mac, where the shell would otherwise read the question mark as a wildcard.</p>
+  <h2 id="ffmpeg">Converting a file iOS can't play</h2>
+  <p>The checker writes the command for each file. ffmpeg is free; install it once:</p>
+  <ul><li><b>Mac:</b> with <a href="https://brew.sh">Homebrew</a>, run <code>brew install ffmpeg</code>.</li><li><b>Windows:</b> run <code>winget install Gyan.FFmpeg</code> in PowerShell, then open a new window.</li><li><b>Linux:</b> install the <code>ffmpeg</code> package from your distribution.</li></ul>
+  <p>To convert a whole folder of WMA files to M4A on a Mac or Linux (change <code>*.wma</code> to <code>*.ogg</code>, <code>*.amr</code>, …):</p>
+  <pre><code>for f in *.wma; do ffmpeg -i "$f" -vn -c:a aac -b:a 128k "${f%.*}.m4a"; done</code></pre>
+  <p>The same in Windows PowerShell:</p>
+  <pre><code>Get-ChildItem *.wma | ForEach-Object { ffmpeg -i $_.FullName -vn -c:a aac -b:a 128k ($_.BaseName + ".m4a") }</code></pre>
+  <p>128 kbps AAC is plenty for music and speech; for audiobooks and lectures 64k halves the size and still sounds clean. No terminal? The free apps VLC (Media › Convert / Save) and Audacity do the same job with menus.</p>
+  <h2>Then: getting the files onto the iPhone</h2>
+  <p>Once the checker says yes, the files still have to reach the phone. No iTunes is involved: drag them in from a desktop browser over Wi-Fi, or import them through the Files app — see <a href="../transfer-audio-to-iphone-without-itunes">how to transfer audio to an iPhone without iTunes</a>. For audiobooks specifically, <a href="../m4b-audiobook-player-iphone">playing M4B and MP3 audiobooks on iPhone</a> covers chapters, speed and resume.</p>
+  <h2>How the checker works</h2>
+  <p>It opens the file with your browser's own file reader and looks only at the parts that describe it: the first and last few kilobytes, the MP4 index, the ID3 tag. That is why a 2 GB audiobook is checked in about a second. There is no server behind this page to send a file to — load the page, turn off Wi-Fi, and it keeps working.</p>
+
+  <div class="honest">
+    <h3>When EarMemo is the wrong choice</h3>
+    <ul><li><b>A file that breaks halfway through.</b> The checker reads headers, not every second of sound. A download that was cut off or damaged in the middle can pass here and still stop partway.</li><li><b>You need to remove DRM.</b> The checker identifies Audible and Apple Books protection; it does not remove it, and neither does EarMemo.</li><li><b>You use a different player.</b> The verdicts are for EarMemo. VLC plays far more formats; Apple Books is pickier about how files get in.</li></ul>
+  </div>
+
+  <h2>Questions people actually ask</h2>
+  <details><summary>Can an iPhone play M4B files?</summary><p>Yes, if the M4B is DRM-free. Apple Books plays M4B files you add through a Mac or PC; a player app such as EarMemo, BookPlayer or Bound imports them straight from the Files app or over Wi-Fi. M4B audiobooks bought from Apple Books or Audible are DRM-protected and only play in those apps.</p></details>
+  <details><summary>Can an iPhone play WMA files?</summary><p>iOS has no Windows Media Audio decoder of its own. A few apps such as VLC bring their own, but most players, EarMemo included, need the file converted to M4A or MP3 first. The checker on this page writes the ffmpeg command for each file.</p></details>
+  <details><summary>Can an iPhone play OGG or Opus files?</summary><p>EarMemo does not import .ogg or .opus files, and Apple's own apps do not open them either. VLC can. Converting them to M4A takes one ffmpeg command per file, or one loop for a folder.</p></details>
+  <details><summary>Why don't my audiobook's chapters show up on iPhone?</summary><p>The chapters are probably stored only in the Nero format, which iOS does not read. Rewriting them as a QuickTime chapter track with ffmpeg takes seconds and keeps the audio untouched; the checker tells you which format a file uses. <a href="#chapters">The command</a></p></details>
+  <details><summary>Can I play Audible .aax files outside the Audible app?</summary><p>No. Audible files are DRM-protected and only play in the Audible app. The same goes for audiobooks bought in Apple Books.</p></details>
+  <details><summary>Is my file uploaded when I check it?</summary><p>No. The page reads the file in your browser tab with JavaScript and shows the result there. You can confirm it by loading the page, turning off Wi-Fi, and checking a file.</p></details>
+  <details><summary>Does the checker work on an iPhone?</summary><p>Yes. Open the page in Safari, tap to choose files, and pick them from the Files app, including iCloud Drive and USB drives.</p></details>
+
+  <div class="cta-box">
+    <h2>Try it with your own files</h2>
+    <p>EarMemo is free to download and free to keep using within its quota. EarMemo Pro is a single one-time purchase — no subscription, no ads, no account.</p>
+    <p style="margin-top:18px"><a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">Download on the App Store</a></p>
+    <p style="font-size:14px;margin-top:14px"><a href="../pricing.md">Full pricing in plain text</a></p>
+  </div>
+
+  <div class="related">
+    <h3>Related answers</h3>
+    <ul><li><a href="../m4b-audiobook-player-iphone">Play M4B and MP3 audiobooks on iPhone</a></li><li><a href="../transfer-audio-to-iphone-without-itunes">Transfer audio to iPhone without iTunes</a></li><li><a href="../offline-audio-player-no-account">An offline player with no account, no server</a></li></ul>
+  </div>
+</div></main>
+
+<footer class="site-footer"><div class="container">
+  <div class="foot-cols">
+    <div>
+      <a class="brand" href="../" style="color:var(--cream)"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b style="color:var(--cream)">EarMemo</b></a>
+      <p style="color:var(--foot-muted);font-size:14px;margin-top:12px;max-width:30ch">A local-first audio player for iOS. All data stays on your device.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="../#features">Features</a></li><li><a href="../#privacy">Privacy</a></li><li><a href="../#faq">FAQ</a></li></ul></div>
+    <div><h4>Answers</h4><ul><li><a href="../how-to-remember-audiobooks">How to remember what you hear in audiobooks</a></li><li><a href="../m4b-audiobook-player-iphone">Play M4B and MP3 audiobooks on iPhone</a></li><li><a href="../timestamped-audio-notes-markdown">Timestamped notes exported as Markdown</a></li><li><a href="../transfer-audio-to-iphone-without-itunes">Transfer audio to iPhone without iTunes</a></li><li><a href="../offline-audio-player-no-account">An offline player with no account, no server</a></li><li><a href="../does-earmemo-send-my-data">Every network path, and how to check it</a></li><li><a href="../bookmark-audiobook-with-airpods">Bookmark an audiobook with AirPods, without pausing</a></li><li><a href="../lecture-recording-notes-iphone">Timestamped notes on recorded lectures</a></li><li><a href="../bookplayer-alternative-audiobook-notes">BookPlayer alternative for audiobook notes</a></li><li><a href="../noted-vs-earmemo-timestamped-notes">Noted vs EarMemo for timestamped notes</a></li><li><a href="../lectortome-vs-earmemo">LectorTome vs EarMemo</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:earmemo@outlook.com">earmemo@outlook.com</a></li><li><a href="../about">About EarMemo</a></li><li><a href="../privacy">Privacy policy</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">© 2026 EarMemo. All data stays on your device.</div>
+</div></footer>
+</body>
+</html>

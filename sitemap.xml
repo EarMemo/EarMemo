@@ -310,6 +310,42 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/does-earmemo-send-my-data"/>
   </url>
   <url>
+    <loc>https://earmemo.app/bookmark-audiobook-with-airpods</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://earmemo.app/bookmark-audiobook-with-airpods"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/bookmark-audiobook-with-airpods"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/bookmark-audiobook-with-airpods"/>
+  </url>
+  <url>
+    <loc>https://earmemo.app/zh/bookmark-audiobook-with-airpods</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://earmemo.app/bookmark-audiobook-with-airpods"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/bookmark-audiobook-with-airpods"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/bookmark-audiobook-with-airpods"/>
+  </url>
+  <url>
+    <loc>https://earmemo.app/lecture-recording-notes-iphone</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://earmemo.app/lecture-recording-notes-iphone"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/lecture-recording-notes-iphone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/lecture-recording-notes-iphone"/>
+  </url>
+  <url>
+    <loc>https://earmemo.app/zh/lecture-recording-notes-iphone</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://earmemo.app/lecture-recording-notes-iphone"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/lecture-recording-notes-iphone"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/lecture-recording-notes-iphone"/>
+  </url>
+  <url>
     <loc>https://earmemo.app/bookplayer-alternative-audiobook-notes</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -352,6 +388,42 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://earmemo.app/ja/bookplayer-alternative-audiobook-notes"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://earmemo.app/de/bookplayer-alternative-audiobook-notes"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/bookplayer-alternative-audiobook-notes"/>
+  </url>
+  <url>
+    <loc>https://earmemo.app/noted-vs-earmemo-timestamped-notes</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://earmemo.app/noted-vs-earmemo-timestamped-notes"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/noted-vs-earmemo-timestamped-notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/noted-vs-earmemo-timestamped-notes"/>
+  </url>
+  <url>
+    <loc>https://earmemo.app/zh/noted-vs-earmemo-timestamped-notes</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://earmemo.app/noted-vs-earmemo-timestamped-notes"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/noted-vs-earmemo-timestamped-notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/noted-vs-earmemo-timestamped-notes"/>
+  </url>
+  <url>
+    <loc>https://earmemo.app/lectortome-vs-earmemo</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://earmemo.app/lectortome-vs-earmemo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/lectortome-vs-earmemo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/lectortome-vs-earmemo"/>
+  </url>
+  <url>
+    <loc>https://earmemo.app/zh/lectortome-vs-earmemo</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://earmemo.app/lectortome-vs-earmemo"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/lectortome-vs-earmemo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://earmemo.app/lectortome-vs-earmemo"/>
   </url>
   <url>
     <loc>https://earmemo.app/gresham-college-lectures-offline-iphone</loc>
@@ -398,6 +470,12 @@
   <url>
     <loc>https://earmemo.app/ja/lec-tac-kogi-onsei-iphone</loc>
     <lastmod>2026-11-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://earmemo.app/tools/iphone-audio-file-checker</loc>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
