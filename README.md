@@ -84,6 +84,8 @@ All asset/navigation links are **relative** (`./icon.png`, `../privacy`, `./zh/`
 
 Deploy: `tools/sync-marketing-site.sh "<msg>"` pushes `site/` (including `.github/`) to the `EarMemo/EarMemo` repo; Cloudflare Pages deploys the real site from that push and the workflow rebuilds the redirect shell on GitHub Pages.
 
+After a deploy that adds or changes pages, ping Bing/IndexNow: `python3 tools/indexnow-submit.py <url> …` (or `--all` for the whole sitemap). It needs the IndexNow key file `site/<32-hex>.txt` to be live — don't rename or delete it.
+
 ## Contact
 
 - Email: <earmemo@outlook.com>
