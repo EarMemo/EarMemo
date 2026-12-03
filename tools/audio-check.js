@@ -58,7 +58,87 @@
     if (enc === 2) return decodeText(body, 'utf-16be');
     return decodeText(body, 'utf-8');
   }
-  function parseId3(tag, info) {
+  // A text field that ends at a terminator: one zero byte, or two aligned
+  // ones in UTF-16. Returns [text, offset after the terminator].
+  function id3Field(b, start, enc) {
+    var wide = enc === 1 || enc === 2, i = start;
+    if (wide) { while (i + 1 < b.length && (b[i] || b[i + 1])) i += 2; }
+    else { while (i < b.length && b[i]) i++; }
+    var name = enc === 0 ? 'latin1' : enc === 1 ? 'utf-16' : enc === 2 ? 'utf-16be' : 'utf-8';
+    return [decodeText(b.subarray(start, i), name), Math.min(b.length, i + (wide ? 2 : 1))];
+  }
+  function imageMime(bytes, hint) {
+    if (bytes[0] === 0xff && bytes[1] === 0xd8) return 'image/jpeg';
+    if (bytes[0] === 0x89 && bytes[1] === 0x50) return 'image/png';
+    if (bytes[0] === 0x47 && bytes[1] === 0x49) return 'image/gif';
+    if (ascii(bytes, 8, 4) === 'WEBP') return 'image/webp';
+    return hint || 'application/octet-stream';
+  }
+  // An encoding byte followed by text, as id3Text expects.
+  function concat(enc, rest) {
+    var out = new Uint8Array(rest.length + 1);
+    out[0] = enc; out.set(rest, 1);
+    return out;
+  }
+  function addTag(info, id, value) {
+    if (value === undefined || value === null) return;
+    value = String(value).replace(/\u0000+$/g, '').replace(/\u0000/g, '; ').trim();
+    if (value) info.tags.push({ id: id, value: value });
+  }
+  function setCover(info, full, bytes, hint) {
+    info.cover = true;
+    info.coverCount = (info.coverCount || 0) + 1;
+    if (full && !info.coverImage && bytes && bytes.length) {
+      info.coverImage = { mime: imageMime(bytes, hint), bytes: bytes.slice() };
+    }
+  }
+  // Vorbis comments (FLAC block 4, Ogg comment packet): KEY=value pairs.
+  // CHAPTER001=00:00:00.000 / CHAPTER001NAME=… are read as chapters.
+  function parseVorbisComments(b, info) {
+    if (b.length < 8) return;
+    var p = 4 + u32le(b, 0);
+    if (p + 4 > b.length) return;
+    var n = u32le(b, p); p += 4;
+    var marks = {};
+    for (var i = 0; i < n && i < 5000 && p + 4 <= b.length; i++) {
+      var len = u32le(b, p); p += 4;
+      if (p + len > b.length) break;
+      var s = decodeText(b.subarray(p, p + len), 'utf-8'); p += len;
+      var eq = s.indexOf('=');
+      if (eq <= 0) continue;
+      var key = s.slice(0, eq).toUpperCase(), val = s.slice(eq + 1);
+      var cm = /^CHAPTER(\d+)(NAME)?$/.exec(key);
+      if (cm) {
+        var slot = marks[cm[1]] = marks[cm[1]] || {};
+        if (cm[2]) slot.title = val;
+        else {
+          var t = /^(\d+):(\d+):(\d+(?:\.\d+)?)$/.exec(val.trim());
+          if (t) slot.start = (+t[1]) * 3600 + (+t[2]) * 60 + parseFloat(t[3]);
+        }
+        continue;
+      }
+      if (key === 'METADATA_BLOCK_PICTURE') { info.cover = true; info.vorbisPicture = info.vorbisPicture || val; continue; }
+      if (key === 'TITLE') info.title = info.title || val;
+      if (key === 'ALBUM') info.album = info.album || val;
+      addTag(info, key, val);
+    }
+    var list = Object.keys(marks).map(function (k) { return marks[k]; })
+      .filter(function (c) { return typeof c.start === 'number'; })
+      .map(function (c) { return { start: c.start, title: c.title || '' }; })
+      .sort(function (a, c) { return a.start - c.start; });
+    if (list.length && !info.chapters) info.chapters = { source: 'vorbis', list: list };
+  }
+  function parseFlacPicture(b, info, full) {
+    if (b.length < 32) return;
+    var ml = u32be(b, 4), p = 8 + ml;
+    var mime = decodeText(b.subarray(8, p), 'latin1');
+    p += 4 + u32be(b, p); // description
+    p += 16;              // width, height, depth, colors
+    var dl = u32be(b, p); p += 4;
+    setCover(info, full, b.subarray(p, Math.min(b.length, p + dl)), mime);
+  }
+
+  function parseId3(tag, info, full) {
     var ver = tag[3];
     var unsync = (tag[5] & 0x80) !== 0;
     var p = 10, end = tag.length;
@@ -85,8 +165,23 @@
     frames(tag, p, end, function (id, f) {
       if (id === 'TIT2' || id === 'TT2') info.title = info.title || id3Text(f);
       else if (id === 'TALB' || id === 'TAL') info.album = info.album || id3Text(f);
-      else if (id === 'APIC' || id === 'PIC') info.cover = true;
-      else if (id === 'CHAP') {
+      if (id === 'TXXX' || id === 'TXX') {
+        var tx = id3Field(f, 1, f[0]);
+        addTag(info, 'TXXX:' + tx[0], id3Text(concat(f[0], f.subarray(tx[1]))));
+      } else if (id[0] === 'T') addTag(info, id, id3Text(f));
+      else if (id === 'COMM' || id === 'COM' || id === 'USLT' || id === 'ULT') {
+        // encoding, 3-letter language, short description, text
+        var cd = id3Field(f, 4, f[0]);
+        var body = concat(f[0], f.subarray(cd[1]));
+        addTag(info, id + (cd[0] ? ':' + cd[0] : ''), id3Text(body));
+      } else if (id === 'MVNM' || id === 'MVIN') addTag(info, id, id3Text(f));
+      if (id === 'APIC') {
+        var am = id3Field(f, 1, 0), ad = id3Field(f, am[1] + 1, f[0]);
+        setCover(info, full, f.subarray(ad[1]), am[0].indexOf('/') > 0 ? am[0] : '');
+      } else if (id === 'PIC') {
+        var pd = id3Field(f, 5, f[0]);
+        setCover(info, full, f.subarray(pd[1]), '');
+      } else if (id === 'CHAP') {
         var z = f.indexOf(0);
         if (z < 0 || z + 17 > f.length) return;
         var ch = { start: u32be(f, z + 1) / 1000, title: '' };
@@ -200,18 +295,66 @@
     }
     return out;
   }
-  function parseMoov(b, info, trackList) {
-    var nero = null;
-    function walk(start, end, ctx) {
+  // iTunes-style item list values: data boxes are type(4) locale(4) payload.
+  var MP4_INT_ITEMS = { tmpo: 1, cpil: 1, pgap: 1, stik: 1, rtng: 1, hdvd: 1, shwm: 1, '©mvi': 1, '©mvc': 1, akID: 1, sfID: 1, cnID: 1, plID: 1, geID: 1, atID: 1 };
+  function ilstItem(b, info, full, type, body, stop, keyName) {
+    // ffmpeg's use_metadata_tags and Apple's own tools may name items through
+    // a 'keys' box (QuickTime metadata): the item type is then an index.
+    var id = keyName ? 'key:' + keyName : type, mean = '', name = '';
+    boxes(b, body, stop, function (dt, dat, dbody, dstop) {
+      if (dt === 'mean') { mean = decodeText(b.subarray(dbody + 4, dstop), 'utf-8'); return; }
+      if (dt === 'name') { name = decodeText(b.subarray(dbody + 4, dstop), 'utf-8'); return; }
+      if (dt !== 'data' || dbody + 8 > dstop) return;
+      if (type === '----') id = '----:' + (mean === 'com.apple.iTunes' ? '' : mean + ':') + name;
+      var kind = u32be(b, dbody) & 0xffffff, v = b.subarray(dbody + 8, dstop);
+      var isCover = type === 'covr' || keyName === 'com.apple.quicktime.artwork';
+      if (isCover || kind === 13 || kind === 14 || kind === 27) {
+        if (isCover) setCover(info, full, v, kind === 14 ? 'image/png' : kind === 13 ? 'image/jpeg' : '');
+        return;
+      }
+      if (type === 'trkn' || type === 'disk') {
+        if (v.length >= 6) addTag(info, id, u16be(v, 2) + (u16be(v, 4) ? '/' + u16be(v, 4) : ''));
+        return;
+      }
+      if (type === 'gnre' && v.length >= 2) { addTag(info, id, u16be(v, 0)); return; }
+      if (kind === 1) {
+        var s = decodeText(v, 'utf-8');
+        if (type === '©nam' || keyName === 'title' || keyName === 'com.apple.quicktime.title') info.title = info.title || s;
+        else if (type === '©alb' || keyName === 'album' || keyName === 'com.apple.quicktime.album') info.album = info.album || s;
+        addTag(info, id, s);
+      } else if (kind === 2) addTag(info, id, decodeText(v, 'utf-16be'));
+      else if (kind === 21 || kind === 22 || MP4_INT_ITEMS[type]) {
+        var n = 0;
+        for (var i = 0; i < v.length && i < 8; i++) n = n * 256 + v[i];
+        if (kind === 21 && v.length && v.length <= 4 && v[0] & 0x80) n -= Math.pow(2, 8 * v.length);
+        addTag(info, id, n);
+      }
+    });
+  }
+  function parseMoov(b, info, trackList, full) {
+    var nero = null, keys = null;
+    function walk(start, end, ctx, parent) {
       boxes(b, start, end, function (type, at, body, stop) {
-        if (type === 'trak') {
+        if (parent === 'ilst') {
+          var idx = u32be(b, at + 4);
+          ilstItem(b, info, full, type, body, stop, keys && keys[idx]);
+        } else if (type === 'keys') {
+          keys = {};
+          var kn = u32be(b, body + 4), kp = body + 8;
+          for (var ki = 1; ki <= kn && kp + 8 <= stop; ki++) {
+            var ks = u32be(b, kp);
+            if (ks < 8) break;
+            keys[ki] = decodeText(b.subarray(kp + 8, Math.min(stop, kp + ks)), 'utf-8');
+            kp += ks;
+          }
+        } else if (type === 'trak') {
           var t = { refs: [] };
           trackList.push(t);
           walk(body, stop, t);
         } else if (type === 'meta') {
           walk(ascii(b, body + 4, 4) === 'hdlr' ? body : body + 4, stop, ctx);
         } else if (CONTAINERS[type]) {
-          walk(body, stop, ctx);
+          walk(body, stop, ctx, type);
         } else if (type === 'mvhd') {
           var v = b[body];
           var ts = v === 1 ? u32be(b, body + 20) : u32be(b, body + 12);
@@ -259,13 +402,6 @@
             nero.push({ start: st, title: decodeText(b.subarray(cp + 9, cp + 9 + tl), 'utf-8') });
             cp += 9 + tl;
           }
-        } else if (type === '©nam' || type === '©alb' || type === 'covr') {
-          boxes(b, body, stop, function (dt, dat, dbody, dstop) {
-            if (dt !== 'data') return;
-            if (type === 'covr') info.cover = true;
-            else if (type === '©nam') info.title = info.title || decodeText(b.subarray(dbody + 8, dstop), 'utf-8');
-            else info.album = info.album || decodeText(b.subarray(dbody + 8, dstop), 'utf-8');
-          });
         }
       });
     }
@@ -315,9 +451,52 @@
     return list;
   }
 
+  // ID3v1: a fixed 128-byte block at the very end, used by old MP3s only.
+  function readId3v1(t, info) {
+    if (ascii(t, 0, 3) !== 'TAG') return;
+    var f = function (o, n) { return decodeText(t.subarray(o, o + n), 'latin1').replace(/\u0000.*$/, '').trim(); };
+    var title = f(3, 30);
+    info.title = info.title || title;
+    addTag(info, 'v1:title', title); addTag(info, 'v1:artist', f(33, 30)); addTag(info, 'v1:album', f(63, 30));
+    addTag(info, 'v1:year', f(93, 4)); addTag(info, 'v1:comment', f(97, t[125] === 0 && t[126] ? 28 : 30));
+    if (t[125] === 0 && t[126]) addTag(info, 'v1:track', t[126]);
+  }
+  // Ogg: the comment header is the second packet; it may span pages (a cover
+  // picture inside makes it large), so join page segments until it ends.
+  async function readOggComments(reader, info, full) {
+    var pos = 0, packet = 0, parts = [], total = 0;
+    for (var page = 0; page < 400 && pos + 27 <= reader.size && total < 16 * 1048576; page++) {
+      var h = await reader.read(pos, 27 + 255);
+      if (ascii(h, 0, 4) !== 'OggS') return;
+      var segs = h[26], lacing = h.subarray(27, 27 + segs), at = pos + 27 + segs;
+      for (var i = 0; i < segs; i++) {
+        var l = lacing[i];
+        if (packet === 1 && l) { parts.push([at, l]); total += l; }
+        at += l;
+        if (l < 255) { if (packet === 1) return finishOggComments(reader, info, parts, total, full); packet++; }
+      }
+      pos = at;
+    }
+  }
+  async function finishOggComments(reader, info, parts, total, full) {
+    var buf = new Uint8Array(total), o = 0;
+    for (var i = 0; i < parts.length; i++) { buf.set(await reader.read(parts[i][0], parts[i][1]), o); o += parts[i][1]; }
+    var skip = ascii(buf, 0, 8) === 'OpusTags' ? 8 : ascii(buf, 1, 6) === 'vorbis' ? 7 : -1;
+    if (skip < 0) return;
+    parseVorbisComments(buf.subarray(skip), info);
+    var pic = info.vorbisPicture;
+    delete info.vorbisPicture;
+    if (full && pic) {
+      try { parseFlacPicture(Uint8Array.from(atob(pic.trim()), function (c) { return c.charCodeAt(0); }), info, true); } catch (_) {}
+    }
+  }
+
   // ---------- main inspection ----------
-  async function inspect(reader) {
-    var info = { name: reader.name, size: reader.size, ext: extOf(reader.name), notes: [] };
+  // opts.full: also keep the embedded cover image's bytes (the metadata
+  // viewer shows and exports it; the checker only needs to know it exists).
+  async function inspect(reader, opts) {
+    var full = !!(opts && opts.full);
+    var info = { name: reader.name, size: reader.size, ext: extOf(reader.name), notes: [], tags: [] };
     var size = reader.size;
     if (!size) { info.container = 'empty'; return info; }
     var head = await reader.read(0, Math.min(size, 65536));
@@ -333,7 +512,7 @@
     }
     if (tagLen) {
       var tag = tagLen <= head.length ? head.subarray(0, tagLen) : await reader.read(0, Math.min(tagLen, 64 * 1048576));
-      parseId3(tag, info);
+      parseId3(tag, info, full);
       audioStart = tagLen;
       head = await reader.read(audioStart, Math.min(size - audioStart, 65536));
     }
@@ -350,7 +529,13 @@
           info.channels = ((si[12] >> 1) & 7) + 1;
           var total = (si[13] & 0x0f) * 4294967296 + u32be(si, 14);
           if (info.rate && total) info.duration = total / info.rate;
-        } else if (type === 6) info.cover = true;
+        } else if (type === 4 && len < 16 * 1048576) {
+          parseVorbisComments(await reader.read(p + 4, len), info);
+          delete info.vorbisPicture;
+        } else if (type === 6) {
+          if (full && len < 32 * 1048576) parseFlacPicture(await reader.read(p + 4, len), info, full);
+          else info.cover = true;
+        }
         p += 4 + len;
         if (last) break;
       }
@@ -364,6 +549,7 @@
       else if (ascii(b, pay, 5) === '\u007fFLAC') { info.codec = 'flac'; }
       else if (ascii(b, pay, 8) === 'Speex   ') { info.codec = 'speex'; }
       else info.codec = 'ogg-other';
+      await readOggComments(reader, info, full);
       var tailLen = Math.min(size, 65536), tail = await reader.read(size - tailLen, tailLen);
       for (var q = tail.length - 14; q >= 0; q--) {
         if (tail[q] === 0x4f && ascii(tail, q, 4) === 'OggS') {
@@ -462,7 +648,7 @@
       if (moovAt < 0) { info.codec = 'unknown'; info.notes.push('no-moov'); return info; }
       var moov = await reader.read(moovAt, Math.min(moovSize, 200 * 1048576));
       var tracks = [];
-      var nero = parseMoov(moov, info, tracks);
+      var nero = parseMoov(moov, info, tracks, full);
       // parseMoov saw offsets relative to the moov buffer; chunk offsets are absolute already.
       var audio = tracks.filter(function (t) { return t.handler === 'soun'; });
       info.hasVideo = tracks.some(function (t) { return t.handler === 'vide' && t.format !== 'jpeg' && t.format !== 'png ' && t.sampleCount > 1; });
@@ -562,6 +748,7 @@
         info.duration = audioBytes * 8 / (kbps * 1000); info.durationApprox = true;
         info.bitrate = Math.round(kbps);
       }
+      if (!info.tags.length && size > 128) readId3v1(await reader.read(size - 128, 128), info);
       return info;
     }
     if (ad) {
@@ -834,7 +1021,7 @@
     if (tech.length) facts.push(['Details', tech.join(' · ')]);
     facts.push(['Size', fmtSize(info.size)]);
     if (info.title) facts.push(['Title tag', info.title.length > 120 ? info.title.slice(0, 120) + '…' : info.title]);
-    if (info.chapters) facts.push(['Chapters', info.chapters.list.length + ' — ' + { qt: 'readable by iOS', id3: 'ID3 chapters, readable by iOS', nero: 'Nero format only, not readable by iOS' }[info.chapters.source]]);
+    if (info.chapters) facts.push(['Chapters', info.chapters.list.length + ' — ' + { qt: 'readable by iOS', id3: 'ID3 chapters, readable by iOS', nero: 'Nero format only, not readable by iOS', vorbis: 'Vorbis comment chapters' }[info.chapters.source]]);
     else if (/^(mp4|mp3)$/.test(info.container)) facts.push(['Chapters', 'none']);
     if (/^(mp4|mp3|flac)$/.test(info.container)) facts.push(['Cover art', info.cover ? 'yes' : 'none']);
     if (info.hasVideo) facts.push(['Video', 'yes — sound only in EarMemo']);

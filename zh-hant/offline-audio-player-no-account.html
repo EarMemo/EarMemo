@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>離線播放、不要帳號、不追蹤的 iOS 播放器 — 耳記</title>
+<meta name="description" content="一個不需要網路就能播放、不要帳號或統計的 iPhone 本機播放器。檔案和筆記留在裝置上；選用的 Wi-Fi 傳輸只在區域網路內執行。">
+<link rel="canonical" href="https://earmemo.app/zh-hant/offline-audio-player-no-account">
+<link rel="alternate" hreflang="en" href="https://earmemo.app/offline-audio-player-no-account">
+<link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/offline-audio-player-no-account">
+<link rel="alternate" hreflang="ja" href="https://earmemo.app/ja/offline-audio-player-no-account">
+<link rel="alternate" hreflang="de" href="https://earmemo.app/de/offline-audio-player-no-account">
+<link rel="alternate" hreflang="zh-Hant" href="https://earmemo.app/zh-hant/offline-audio-player-no-account">
+<link rel="alternate" hreflang="x-default" href="https://earmemo.app/offline-audio-player-no-account">
+<meta property="og:type" content="article">
+<meta property="og:title" content="離線播放、不要帳號、不追蹤的 iOS 播放器 — 耳記">
+<meta property="og:description" content="一個不需要網路就能播放、不要帳號或統計的 iPhone 本機播放器。檔案和筆記留在裝置上；選用的 Wi-Fi 傳輸只在區域網路內執行。">
+<meta property="og:url" content="https://earmemo.app/zh-hant/offline-audio-player-no-account">
+<meta property="og:image" content="https://earmemo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="離線播放、不要帳號、不追蹤的 iOS 播放器 — 耳記">
+<meta name="twitter:description" content="一個不需要網路就能播放、不要帳號或統計的 iPhone 本機播放器。檔案和筆記留在裝置上；選用的 Wi-Fi 傳輸只在區域網路內執行。">
+<meta name="twitter:image" content="https://earmemo.app/og.png">
+<meta name="author" content="Fan YANG">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../answer.css">
+<script src="../attribution.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "一個能離線播放、不要帳號、不追蹤的 iPhone 音訊播放器",
+  "description": "一個不需要網路就能播放、不要帳號或統計的 iPhone 本機播放器。檔案和筆記留在裝置上；選用的 Wi-Fi 傳輸只在區域網路內執行。",
+  "inLanguage": "zh-Hant",
+  "url": "https://earmemo.app/zh-hant/offline-audio-player-no-account",
+  "dateModified": "2026-11-25",
+  "author": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG",
+    "url": "https://earmemo.app/about",
+    "email": "earmemo@outlook.com",
+    "description": "獨立 iOS 開發者，耳記作者"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "@id": "https://earmemo.app/#app",
+    "name": "EarMemo",
+    "operatingSystem": "iOS 17, iPadOS 17",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://earmemo.app/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "EarMemo",
+    "url": "https://earmemo.app/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hant",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "有完全離線的 iPhone 音訊播放器嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "有。耳記不需要網路就能播放裝置上的音訊，第一次開啟也一樣。沒有帳號、App 伺服器、統計或第三方 SDK。選用的 Wi-Fi 傳輸只在區域網路內；App 內購買和回復購買由 Apple StoreKit 處理。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "耳記需要註冊帳號嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不需要。沒有登入，也沒有帳號系統。裝好就能用，開發者這邊沒有任何東西能辨識你。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "耳記會收集資料嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不會。它的 App Store 隱私權標籤是「未收集資料」。沒有遙測、沒有當機回報、沒有遠端設定、沒有廣告。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "我怎麼確認離線播放和筆記能用？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "第一次打開之前先開飛航模式，再匯入本機檔案、播放、記筆記、看統計。這些功能不需要網路；Wi-Fi 傳輸和 App 內購買需要連線。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "iPhone 和 iPad 之間會同步資料庫嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不會。耳記沒有雲端同步。如果你開著 iCloud 備份，資料會包含在你自己的裝置備份裡，但沒有一個服務在讓兩台裝置保持一致。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "是免費的嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "免費下載，在長期有效的免費額度內可以一直用。耳記 Pro 是一次買斷——沒有訂閱、沒有廣告、不需要帳號。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "耳記 EarMemo",
+      "item": "https://earmemo.app/zh/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "一個能離線播放、不要帳號、不追蹤的 iPhone 音訊播放器",
+      "item": "https://earmemo.app/zh-hant/offline-audio-player-no-account"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="../zh/"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b>EarMemo</b></a>
+  <nav class="nav">
+    <a href="../zh/#features">功能</a>
+    <a href="../zh/#privacy">隱私</a>
+    <a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">下載</a>
+    <details class="language-menu"><summary aria-label="語言">繁體中文</summary><div><a href="../offline-audio-player-no-account" lang="en" hreflang="en">English</a><a href="../zh/offline-audio-player-no-account" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="../ja/offline-audio-player-no-account" lang="ja" hreflang="ja">日本語</a><a href="../de/offline-audio-player-no-account" lang="de" hreflang="de">Deutsch</a><a href="../zh-hant/offline-audio-player-no-account" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></div></details>
+  </nav>
+</div></header>
+
+<main><div class="container">
+  <p class="crumb"><a href="../zh/">耳記 EarMemo</a> › 離線播放、不要帳號</p>
+  <h1>一個能離線播放、不要帳號、不追蹤的 iPhone 音訊播放器</h1>
+  <div class="answer"><p><b>耳記</b>不需要網路就能播放裝置上的音訊檔，第一次開啟也一樣。沒有帳號，也沒有能存帳號的伺服器，沒有統計、沒有當機回報、沒有第三方 SDK。選用的 Wi-Fi 傳輸只在區域網路內執行；App 內購買和回復購買由 Apple StoreKit 處理。</p></div>
+  <p class="meta">最後更新 2026-11-25 · 作者：Fan YANG（耳記開發者）</p>
+
+  <h2>「本機優先」在這裡具體指什麼</h2>
+  <p>這個詞被用得很鬆。在耳記這裡，它指下面這些同時成立：</p>
+  <ul><li>音訊檔留在裝置上 App 自己的檔案夾裡。</li><li>播放進度、書籤、筆記、收聽統計都存在裝置上。</li><li>沒有登入，因為根本沒有帳號系統可以登入。</li><li>沒有遙測、沒有追蹤碼、沒有當機回報、沒有遠端設定、沒有從伺服器拉的功能開關。</li><li>執行檔裡沒有第三方 SDK。</li><li>如果你開著 iCloud 備份，資料會跟著你自己的裝置備份走——那是 Apple 對你手機的備份，不是耳記的雲端服務。</li></ul>
+  <h2>不用相信宣傳，你自己怎麼驗證</h2>
+  <p>一個你沒辦法查證的隱私聲明，只是措辭好聽一點的承諾。三個幾分鐘就能做完的檢查：</p>
+  <ol class="steps"><li><b>飛航模式。</b>第一次打開之前就把飛航模式打開，然後正常使用——匯入、播放、記筆記、看統計。全都能用。會偷偷連回去的 App 在飛航模式下常常會出問題或一直跳提示。</li><li><b>App Store 隱私權標籤。</b>打開耳記的 App Store 頁面看「App 隱私權」，寫的是<i>未收集資料</i>。這個標籤是開發者向 Apple 做出的聲明，Apple 會追究。</li><li><b>iOS 的網路權限。</b>耳記只在你打開 Wi-Fi 傳輸時才要求區域網路權限——因為那件事確實需要。一個自稱離線的 App 如果一開啟就要網路權限，這本身就說明了一些事。</li></ol>
+  <figure class="shot"><div class="shot-frame"><img src="../img/zh/offline.webp" alt="狀態列沒有行動網路訊號、也沒連 Wi-Fi 的耳記播放頁（簡體中文介面）：〈Day 12 · 在機場〉停在 5:00，時間軸上有筆記標記" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>沒有網路也一樣：音訊、進度和筆記都在手機上。</figcaption></figure>
+  <h2>選用的區域網路傳輸，如實說明</h2>
+  <p>Wi-Fi 傳輸會在手機上開一個小網頁服務，讓你從電腦瀏覽器拖檔案進來，並透過 Bonjour 廣播自己，讓電腦找得到。由此推出兩件事，都值得知道：它開著的時候，同一網路裡的其他裝置可以打開那個頁面並往裡傳檔案（懂技術的人還能查到這次傳輸的檔名和進度，但碰不到資料庫）；以及它做的任何事都不越過你的路由器。在你自己控制的網路裡用，用完關掉。細節請看<a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 傳音訊那一頁</a>。</p>
+  <h2>在一堆強調隱私的播放器裡，耳記站在哪</h2>
+  <p>iOS 上有好幾個把隱私放在最前面的音訊 App，但它們說的隱私不是同一回事。有用的問題是：你聽的到底是什麼。</p>
+  <div class="tablewrap"><table><thead><tr><th>你聽的如果是……</th><th>你要的是</th><th>因為</th></tr></thead><tbody><tr><td>自己已經下載好、或本來就擁有的檔案</td><td>耳記</td><td>它只播本機檔案，沒有內容目錄；選用的 Wi-Fi 傳輸僅在區域網路內。</td></tr><tr><td>靠 RSS 訂閱的 Podcast</td><td>一個重視隱私的 Podcast App</td><td>抓訂閱來源一定要連網。耳記沒有訂閱功能。</td></tr><tr><td>希望在多台 Apple 裝置間同步的資料庫</td><td>有 iCloud 同步的播放器</td><td>耳記沒有自己的跨裝置同步。</td></tr><tr><td>自架伺服器上的資料庫</td><td>Audiobookshelf 或 Plex 用戶端</td><td>耳記不連媒體伺服器，自架的也不連。</td></tr></tbody></table></div><p class="meta" style="border:0;padding:0;margin:-6px 0 18px">2026-09-10 核對。</p>
+  <h2>為什麼要做成這樣</h2>
+  <p>一個 App 一旦有了伺服器，就會長出胃口：要帳號來辨識你，要追蹤碼來替產品路線圖找理由，要訂閱來付伺服器的錢，還要一個推薦動態來把使用時間拉上去。耳記做成一次買斷、沒有伺服器，正是為了讓這套機器永遠找不到存在的理由。這裡的「沒有某某功能」是產品本身，不是還沒做到的階段。</p>
+
+  <div class="honest">
+    <h3>什麼情況下不該選耳記</h3>
+    <ul><li><b>你想讓資料庫出現在每台裝置上。</b>沒有跨裝置同步。你的資料只是跟著 Apple 自己的裝置備份走，僅此而已。</li><li><b>你想在 App 裡訂閱 Podcast。</b>RSS 需要連網；耳記沒有內容目錄，播的是你在別處下載好的檔案。</li><li><b>你想審查原始碼。</b>耳記不開源。從外部能查證的是飛航模式測試和 App Store 隱私權標籤。</li><li><b>你想要一個串流或自架伺服器的用戶端。</b>不是這個 App——它不連接媒體伺服器。</li></ul>
+  </div>
+
+  <h2>常見問題</h2>
+  <details><summary>有完全離線的 iPhone 音訊播放器嗎？</summary><p>有。耳記不需要網路就能播放裝置上的音訊，第一次開啟也一樣。沒有帳號、App 伺服器、統計或第三方 SDK。選用的 Wi-Fi 傳輸只在區域網路內；App 內購買和回復購買由 Apple StoreKit 處理。</p></details>
+  <details><summary>耳記需要註冊帳號嗎？</summary><p>不需要。沒有登入，也沒有帳號系統。裝好就能用，開發者這邊沒有任何東西能辨識你。</p></details>
+  <details><summary>耳記會收集資料嗎？</summary><p>不會。它的 App Store 隱私權標籤是「未收集資料」。沒有遙測、沒有當機回報、沒有遠端設定、沒有廣告。</p></details>
+  <details><summary>我怎麼確認離線播放和筆記能用？</summary><p>第一次打開之前先開飛航模式，再匯入本機檔案、播放、記筆記、看統計。這些功能不需要網路；Wi-Fi 傳輸和 App 內購買需要連線。</p></details>
+  <details><summary>iPhone 和 iPad 之間會同步資料庫嗎？</summary><p>不會。耳記沒有雲端同步。如果你開著 iCloud 備份，資料會包含在你自己的裝置備份裡，但沒有一個服務在讓兩台裝置保持一致。</p></details>
+  <details><summary>是免費的嗎？</summary><p>免費下載，在長期有效的免費額度內可以一直用。耳記 Pro 是一次買斷——沒有訂閱、沒有廣告、不需要帳號。</p></details>
+
+  <div class="cta-box">
+    <h2>用你自己的檔案試試</h2>
+    <p>耳記免費下載，免費額度內可以一直用下去。耳記 Pro 是一次買斷——沒有訂閱、沒有廣告、不需要帳號。</p>
+    <p style="margin-top:18px"><a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">App Store 下載</a></p>
+    <p style="font-size:14px;margin-top:14px"><a href="../pricing.md">完整價格說明（純文字，英文）</a></p>
+  </div>
+
+  <div class="related">
+    <h3>相關問題</h3>
+    <ul><li><a href="./m4b-audiobook-player-iphone">在 iPhone 上聽自己的 m4b / mp3 有聲書</a></li><li><a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 把音訊傳進 iPhone</a></li></ul>
+  </div>
+</div></main>
+
+<footer class="site-footer"><div class="container">
+  <div class="foot-cols">
+    <div>
+      <a class="brand" href="../zh/" style="color:var(--cream)"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b style="color:var(--cream)">EarMemo</b></a>
+      <p style="color:var(--foot-muted);font-size:14px;margin-top:12px;max-width:30ch">一個本機優先的 iOS 音訊播放器。所有資料都留在你的裝置上。</p>
+    </div>
+    <div><h4>產品</h4><ul><li><a href="../zh/#features">功能</a></li><li><a href="../zh/#privacy">隱私</a></li><li><a href="../zh/#faq">常見問題</a></li></ul></div>
+    <div><h4>問題解答</h4><ul><li><a href="./m4b-audiobook-player-iphone">在 iPhone 上聽自己的 m4b / mp3 有聲書</a></li><li><a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 把音訊傳進 iPhone</a></li><li><a href="./lecture-recording-notes-iphone">替上課錄音、線上課程錄影記時間戳記筆記</a></li></ul></div>
+    <div><h4>聯絡</h4><ul><li><a href="mailto:earmemo@outlook.com">earmemo@outlook.com</a></li><li><a href="../zh/about">關於耳記（簡體中文）</a></li><li><a href="./privacy">隱私權政策</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">© 2026 EarMemo. 所有資料都留在你的裝置上。</div>
+</div></footer>
+</body>
+</html>

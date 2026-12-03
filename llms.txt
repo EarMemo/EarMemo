@@ -51,6 +51,7 @@ EarMemo does NOT play DRM-protected files (Audible .aax/.aaxc, Apple Books audio
 ## Free web tool
 
 - iPhone audio file checker: https://earmemo.app/tools/iphone-audio-file-checker — drop any audio file to see whether it plays on an iPhone (in EarMemo): format, codec, length, chapters (and whether iOS can read them), cover art and DRM, plus the fix (a rename or an ffmpeg command). The file is read in the browser and not uploaded. Formats that play: mp3, m4a, m4b, aac, flac, wav, aiff, caf, and the audio of mp4/mov/m4v. Formats that need converting first: wma, ogg, opus, amr, webm, ape. DRM-protected Audible (.aa/.aax) and Apple Books files only play in their own apps.
+- Audiobook Metadata Viewer & Extractor: https://earmemo.app/tools/audiobook-metadata-viewer — drop M4B, M4A, MP3, FLAC, Ogg or Opus files to see every tag (title, author, narrator, series, description, with raw tag names), the chapter list with start times, and the embedded cover; export JSON, a chapter list (.txt or .csv), an ffmpeg FFMETADATA file that can be edited and written back, the cover image, or one CSV row per file for a whole folder. Read-only: it does not change the file. Runs in the browser; files are not uploaded.
 
 ## Privacy
 

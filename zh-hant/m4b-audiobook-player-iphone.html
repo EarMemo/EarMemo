@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iPhone 怎麼聽自己的 m4b / mp3 有聲書 — 耳記</title>
+<meta name="description" content="手上已經有 m4b、mp3、flac 有聲書檔案，怎麼在 iPhone 上聽、依章節聽？不用 iTunes、不用訂閱的做法，以及什麼情況下別的播放器更適合你。">
+<link rel="canonical" href="https://earmemo.app/zh-hant/m4b-audiobook-player-iphone">
+<link rel="alternate" hreflang="en" href="https://earmemo.app/m4b-audiobook-player-iphone">
+<link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/m4b-audiobook-player-iphone">
+<link rel="alternate" hreflang="ja" href="https://earmemo.app/ja/m4b-audiobook-player-iphone">
+<link rel="alternate" hreflang="de" href="https://earmemo.app/de/m4b-audiobook-player-iphone">
+<link rel="alternate" hreflang="zh-Hant" href="https://earmemo.app/zh-hant/m4b-audiobook-player-iphone">
+<link rel="alternate" hreflang="x-default" href="https://earmemo.app/m4b-audiobook-player-iphone">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iPhone 怎麼聽自己的 m4b / mp3 有聲書 — 耳記">
+<meta property="og:description" content="手上已經有 m4b、mp3、flac 有聲書檔案，怎麼在 iPhone 上聽、依章節聽？不用 iTunes、不用訂閱的做法，以及什麼情況下別的播放器更適合你。">
+<meta property="og:url" content="https://earmemo.app/zh-hant/m4b-audiobook-player-iphone">
+<meta property="og:image" content="https://earmemo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="iPhone 怎麼聽自己的 m4b / mp3 有聲書 — 耳記">
+<meta name="twitter:description" content="手上已經有 m4b、mp3、flac 有聲書檔案，怎麼在 iPhone 上聽、依章節聽？不用 iTunes、不用訂閱的做法，以及什麼情況下別的播放器更適合你。">
+<meta name="twitter:image" content="https://earmemo.app/og.png">
+<meta name="author" content="Fan YANG">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../answer.css">
+<script src="../attribution.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "手上已經有的 m4b / mp3 有聲書，怎麼在 iPhone 上聽",
+  "description": "手上已經有 m4b、mp3、flac 有聲書檔案，怎麼在 iPhone 上聽、依章節聽？不用 iTunes、不用訂閱的做法，以及什麼情況下別的播放器更適合你。",
+  "inLanguage": "zh-Hant",
+  "url": "https://earmemo.app/zh-hant/m4b-audiobook-player-iphone",
+  "dateModified": "2026-11-25",
+  "author": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG",
+    "url": "https://earmemo.app/about",
+    "email": "earmemo@outlook.com",
+    "description": "獨立 iOS 開發者，耳記作者"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG"
+  },
+  "about": {
+    "@type": "SoftwareApplication",
+    "@id": "https://earmemo.app/#app",
+    "name": "EarMemo",
+    "operatingSystem": "iOS 17, iPadOS 17",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://earmemo.app/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "EarMemo",
+    "url": "https://earmemo.app/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hant",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "iPhone 能播 m4b 嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能。自己的、沒有 DRM 的 m4b，內建的「書籍」App 也能播，但零散的檔案一般要經過電腦：在 Mac 上把它加進「書籍」App，再用 Finder 同步到 iPhone（Windows 用 iTunes 或「Apple 裝置」App）。不想經過電腦，可以用耳記、BookPlayer、Bound 這類播放器，從「檔案」App 或透過 Wi-Fi 直接匯入 m4b。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "耳記能讀 m4b 的章節嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能。耳記讀得出 m4b（以及其他有章節的檔案）裡內嵌的章節，顯示目錄；上一章 / 下一章依章跳，進度列可以依本章或全書顯示，筆記依章節分段，睡眠定時器也能設在本章結束時停。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Audible 買的書能在耳記裡聽嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不能。Audible 的 .aax / .aaxc 有 DRM，只能在 Audible 自己的 App 裡播。這是授權限制，不是任何第三方開發者能繞過的技術問題。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "一定要用 iTunes 或電腦才能把有聲書傳進 iPhone 嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不用。耳記的 Wi-Fi 傳輸可以讓你在同一區域網路的任何瀏覽器裡把檔案拖進來；iOS 的「檔案」App 也能從 iCloud 雲碟、SMB 共享或接在手機上的隨身碟匯入。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "要訂閱嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "不用。耳記免費下載，免費額度長期有效，耳記 Pro 是一次買斷。沒有訂閱、沒有廣告、不需要帳號。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "能同時記住好幾本書聽到哪裡嗎？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "能。播放進度每本書分別儲存，十幾本書都聽到一半也各自回到各自的位置。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "耳記 EarMemo",
+      "item": "https://earmemo.app/zh/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "手上已經有的 m4b / mp3 有聲書，怎麼在 iPhone 上聽",
+      "item": "https://earmemo.app/zh-hant/m4b-audiobook-player-iphone"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "把 m4b / mp3 有聲書傳進 iPhone 並播放",
+  "inLanguage": "zh-Hant",
+  "totalTime": "PT5M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iOS 17 以上的 iPhone 或 iPad"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "耳記 EarMemo"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "沒有 DRM 的有聲書檔案"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "確認檔案沒有 DRM",
+      "text": "Libro.fm、LibriVox、Downpour 或自己轉檔的檔案，任何播放器都能播；Audible 的 .aax 和 Apple「書籍」的購買內容不行。",
+      "url": "https://earmemo.app/zh-hant/m4b-audiobook-player-iphone#transfer"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "打開耳記，啟動 Wi-Fi 傳輸",
+      "text": "耳記會顯示一個區域網路網址。不上傳到網際網路，傳輸只在你自己的網路內完成。",
+      "url": "https://earmemo.app/zh-hant/m4b-audiobook-player-iphone#transfer"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "在電腦瀏覽器打開那個網址，把檔案拖進去",
+      "text": "整個檔案夾拖進去，多檔案的書會維持為一本。",
+      "url": "https://earmemo.app/zh-hant/m4b-audiobook-player-iphone#transfer"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "在耳記資料庫裡播放",
+      "text": "調速度、設定時，遇到想留住的地方加個書籤或寫一則時間戳記筆記。",
+      "url": "https://earmemo.app/zh-hant/m4b-audiobook-player-iphone#transfer"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="../zh/"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b>EarMemo</b></a>
+  <nav class="nav">
+    <a href="../zh/#features">功能</a>
+    <a href="../zh/#privacy">隱私</a>
+    <a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">下載</a>
+    <details class="language-menu"><summary aria-label="語言">繁體中文</summary><div><a href="../m4b-audiobook-player-iphone" lang="en" hreflang="en">English</a><a href="../zh/m4b-audiobook-player-iphone" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="../ja/m4b-audiobook-player-iphone" lang="ja" hreflang="ja">日本語</a><a href="../de/m4b-audiobook-player-iphone" lang="de" hreflang="de">Deutsch</a><a href="../zh-hant/m4b-audiobook-player-iphone" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></div></details>
+  </nav>
+</div></header>
+
+<main><div class="container">
+  <p class="crumb"><a href="../zh/">耳記 EarMemo</a> › iPhone 有聲書播放器</p>
+  <h1>手上已經有的 m4b / mp3 有聲書，怎麼在 iPhone 上聽</h1>
+  <div class="answer"><p>把檔案傳進 iPhone，用一個本機播放器打開就行。<b>耳記</b>直接播放 m4b、mp3、m4a、aac、flac、wav，讀得出 m4b 裡內建的章節，每本書分別記住聽到哪裡，不需要帳號、播放不需要網路。它打不開 Audible 和 Apple「書籍」買的有 DRM 的書——任何第三方播放器都打不開。</p></div>
+  <p class="meta">最後更新 2026-11-25 · 作者：Fan YANG（耳記開發者）</p>
+
+  <h2>哪些檔案真的能播</h2>
+  <p>分界線不是副檔名，是 DRM。沒有 DRM 的檔案，用什麼播放器都能播；有 DRM 的購買內容，依設計只能在商店自己的 App 裡播。</p>
+  <div class="tablewrap"><table><thead><tr><th>檔案來源</th><th>格式</th><th>第三方播放器能播嗎</th></tr></thead><tbody><tr><td>Libro.fm、Downpour 等標明 DRM-free 的商店</td><td>m4b / mp3</td><td>能</td></tr><tr><td>LibriVox 等公有領域有聲書網站</td><td>mp3 / m4b</td><td>能</td></tr><tr><td>自己轉檔的 CD、自己錄的音</td><td>flac / m4a / wav</td><td>能</td></tr><tr><td>Audible</td><td>.aax / .aaxc</td><td>不能 —— 有 DRM，只能用 Audible App</td></tr><tr><td>Apple「書籍」買的有聲書</td><td>受保護的 m4b</td><td>不能 —— 有 DRM，只能用「書籍」App</td></tr></tbody></table></div><p class="meta" style="border:0;padding:0;margin:-6px 0 18px">2026-09-10 核對。只要商店標了「DRM-free」，檔案就能播。</p>
+  <h2>怎麼把書傳進手機</h2>
+  <p>耳記有四條路，都不需要 iTunes：</p>
+  <ol class="steps"><li><b>Wi-Fi 傳輸。</b>在耳記裡打開，把它顯示的網址輸入電腦瀏覽器，直接把檔案拖進去。在同一個區域網路內完成，不經過雲端、不出閘道。</li><li><b>「檔案」App 匯入。</b>iCloud 雲碟、SMB 共享、接在手機上的隨身碟都可以。會保留檔案夾層級——一本拆成 40 個檔案的書，進來還是一本書。</li><li><b>系統分享。</b>通訊軟體、郵件裡收到的音訊，分享 → 耳記。</li><li><b>連接線。</b>用 Finder 拖進 App 的文件檔案夾，老方法也留著。</li></ol>
+  <p>每條路怎麼一步步走、什麼情況該走哪條，請看<a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 把音訊傳進 iPhone</a>。</p>
+  <h2>跟別的播放器比，包括它輸在哪</h2>
+  <p>iOS 上不錯的本機有聲書播放器有好幾個，各自的取捨不同。依你真正需要的那一項選，別依功能數量選。</p>
+  <div class="tablewrap"><table><thead><tr><th>你最看重的如果是……</th><th>那就用</th><th>為什麼</th></tr></thead><tbody><tr><td>筆記釘在具體那一秒，還能匯出 Markdown</td><td>耳記</td><td>邊聽邊寫，點一下標記跳回那一刻；有章節的書，筆記歸在各自的章節下。Pro 可匯出一般的 .md 檔</td></tr><tr><td>離線播放和記筆記，不要帳號</td><td>耳記</td><td>沒有 App 伺服器或統計；選用的 Wi-Fi 傳輸只在區域網路內進行</td></tr><tr><td>CarPlay</td><td>Bound 或 BookPlayer</td><td>耳記不支援 CarPlay</td></tr><tr><td>從 Dropbox 或 OneDrive 匯入有聲書</td><td>Bound</td><td>Bound 可從這些服務下載；耳記只播已存進裝置的檔案</td></tr><tr><td>開源</td><td>BookPlayer</td><td>耳記不開源</td></tr></tbody></table></div><p class="meta" style="border:0;padding:0;margin:-6px 0 18px">其他 App 的說明取自其開發者的公開描述，2026-10-10 核對。</p>
+  <p>需要 CarPlay 或從雲端服務匯入，可以看 <a href="https://apps.apple.com/us/app/bookplayer/id1138219998">BookPlayer</a> 與 <a href="https://apps.apple.com/us/app/bound-audiobook-player/id1041727137">Bound</a> 的 App Store 官方說明。想為了筆記從 BookPlayer 換過來，先看<a href="../zh/bookplayer-alternative-audiobook-notes">耳記和 BookPlayer 的比較</a>（簡體中文）。</p>
+  <h2 id="chapters">依章節聽，筆記也跟著章節走</h2>
+  <p>檔案裡內建章節的——很多 m4b 有聲書都有——耳記直接讀出來。點進度列上方的章節名稱打開目錄；上一章 / 下一章依章跳，耳機和汽車上的按鍵也一樣。進度列預設走本章，頂部寫著全書還剩多久；想在進度列上看整本，點右上角 ⋯ → 進度列 → 全書。</p>
+  <p>筆記知道自己在哪一章。筆記列表裡每則都歸在它的章節下，連續沒有筆記的章節收合成一行。Pro 匯出的 Markdown 同時寫章內時間和全書時間，拿哪一個都找得回那一段。</p>
+  <div class="shot-row"><figure class="shot"><div class="shot-frame"><img src="../img/zh/chapter-player.webp" alt="耳記播放頁（簡體中文介面）：《吶喊》第 9 / 15 章〈故鄉〉，進度列只走本章，停在 29:10，軸上標著筆記；頂部寫著全書剩 3 小時 37 分" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>進度列走本章，頂部是全書還剩多久。</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../img/zh/chapter-contents.webp" alt="耳記的《吶喊》目錄（簡體中文介面）：15 章 · 6 小時 26 分，每章標著長度，正在聽的第 9 章〈故鄉〉醒目顯示" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>點章節名稱打開目錄。</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../img/zh/chapter-notes.webp" alt="耳記《吶喊》的本集筆記（簡體中文介面）：〈狂人日記〉〈孔乙己〉各 1 則，正在收聽的〈故鄉〉2 則，中間和後面沒有筆記的章節各收合成一行" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>筆記依章節分段。</figcaption></figure></div>
+  <h2>書開始播之後，耳記多給了什麼</h2>
+  <ul><li>0.5×–3.5× 變速，不變調，預設 0.8× 1.0× 1.2× 1.5× 1.8× 2.0× 2.5× 3.0×</li><li>睡眠定時器，可以設在本章結束時停，鎖定畫面和動態島上有即時倒數</li><li>書籤，一鍵跳回；在「設定 → 耳機按鍵」裡設好後，按一下 AirPods 也能加</li><li>邊聽邊寫的時間戳記筆記 —— 請看<a href="../zh/timestamped-audio-notes-markdown">邊聽邊記筆記那一頁</a>（簡體中文）</li><li>每本書分別記進度，十幾本書同時聽到一半也不會亂</li><li>背景播放，鎖定畫面和控制中心完整控制</li></ul>
+  <div class="shot-row"><figure class="shot"><div class="shot-frame"><img src="../img/zh/m4b-home.webp" alt="耳記首頁（簡體中文介面）：單一個 52 小時的 m4b 檔《西遊記（全本）》排在「繼續收聽」第一位，顯示還剩 29 小時 6 分" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>52 小時的 m4b 就是一個檔案、一行，標著還剩多久。</figcaption></figure><figure class="shot"><div class="shot-frame"><img src="../img/zh/m4b-player.webp" alt="耳記播放頁（簡體中文介面）重新打開《西遊記（全本）》，停在 23:12:09，還剩 29:06:31" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>點開就從上次停下的那一秒接著播。</figcaption></figure></div>
+
+  <div class="honest">
+    <h3>什麼情況下不該選耳記</h3>
+    <ul><li><b>你的書是在 Audible 或 Apple「書籍」買的。</b>那些檔案有 DRM，任何第三方播放器都打不開，耳記也不會假裝能打開。</li><li><b>你需要 CarPlay。</b>沒有。</li><li><b>你想從 NAS 或 Audiobookshelf 伺服器串流收聽。</b>耳記只播本機檔案，這是它整個設計的前提，也確實是個限制。</li></ul>
+  </div>
+
+  <h2>常見問題</h2>
+  <details><summary>iPhone 能播 m4b 嗎？</summary><p>能。自己的、沒有 DRM 的 m4b，內建的「書籍」App 也能播，但零散的檔案一般要經過電腦：在 Mac 上把它加進「書籍」App，再用 Finder 同步到 iPhone（Windows 用 iTunes 或「Apple 裝置」App）。不想經過電腦，可以用耳記、BookPlayer、Bound 這類播放器，從「檔案」App 或透過 Wi-Fi 直接匯入 m4b。</p></details>
+  <details><summary>耳記能讀 m4b 的章節嗎？</summary><p>能。耳記讀得出 m4b（以及其他有章節的檔案）裡內嵌的章節，顯示目錄；上一章 / 下一章依章跳，進度列可以依本章或全書顯示，筆記依章節分段，睡眠定時器也能設在本章結束時停。</p></details>
+  <details><summary>Audible 買的書能在耳記裡聽嗎？</summary><p>不能。Audible 的 .aax / .aaxc 有 DRM，只能在 Audible 自己的 App 裡播。這是授權限制，不是任何第三方開發者能繞過的技術問題。</p></details>
+  <details><summary>一定要用 iTunes 或電腦才能把有聲書傳進 iPhone 嗎？</summary><p>不用。耳記的 Wi-Fi 傳輸可以讓你在同一區域網路的任何瀏覽器裡把檔案拖進來；iOS 的「檔案」App 也能從 iCloud 雲碟、SMB 共享或接在手機上的隨身碟匯入。</p></details>
+  <details><summary>要訂閱嗎？</summary><p>不用。耳記免費下載，免費額度長期有效，耳記 Pro 是一次買斷。沒有訂閱、沒有廣告、不需要帳號。</p></details>
+  <details><summary>能同時記住好幾本書聽到哪裡嗎？</summary><p>能。播放進度每本書分別儲存，十幾本書都聽到一半也各自回到各自的位置。</p></details>
+
+  <div class="cta-box">
+    <h2>用你自己的檔案試試</h2>
+    <p>耳記免費下載，免費額度內可以一直用下去。耳記 Pro 是一次買斷——沒有訂閱、沒有廣告、不需要帳號。</p>
+    <p style="margin-top:18px"><a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">App Store 下載</a></p>
+    <p style="font-size:14px;margin-top:14px"><a href="../pricing.md">完整價格說明（純文字，英文）</a></p>
+  </div>
+
+  <div class="related">
+    <h3>相關問題</h3>
+    <ul><li><a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 把音訊傳進 iPhone</a></li><li><a href="./offline-audio-player-no-account">離線播放、不要帳號的播放器</a></li></ul>
+  </div>
+</div></main>
+
+<footer class="site-footer"><div class="container">
+  <div class="foot-cols">
+    <div>
+      <a class="brand" href="../zh/" style="color:var(--cream)"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b style="color:var(--cream)">EarMemo</b></a>
+      <p style="color:var(--foot-muted);font-size:14px;margin-top:12px;max-width:30ch">一個本機優先的 iOS 音訊播放器。所有資料都留在你的裝置上。</p>
+    </div>
+    <div><h4>產品</h4><ul><li><a href="../zh/#features">功能</a></li><li><a href="../zh/#privacy">隱私</a></li><li><a href="../zh/#faq">常見問題</a></li></ul></div>
+    <div><h4>問題解答</h4><ul><li><a href="./transfer-audio-to-iphone-without-itunes">不用 iTunes 把音訊傳進 iPhone</a></li><li><a href="./offline-audio-player-no-account">離線播放、不要帳號的播放器</a></li><li><a href="./lecture-recording-notes-iphone">替上課錄音、線上課程錄影記時間戳記筆記</a></li></ul></div>
+    <div><h4>聯絡</h4><ul><li><a href="mailto:earmemo@outlook.com">earmemo@outlook.com</a></li><li><a href="../zh/about">關於耳記（簡體中文）</a></li><li><a href="./privacy">隱私權政策</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">© 2026 EarMemo. 所有資料都留在你的裝置上。</div>
+</div></footer>
+</body>
+</html>

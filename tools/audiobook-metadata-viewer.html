@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audiobook Metadata Viewer &amp; Extractor: M4B, MP3 Tags, Chapters, Cover</title>
+<meta name="description" content="See every tag, chapter and cover inside an M4B, MP3, FLAC or Opus audiobook, and export them as JSON, CSV, a chapter list or an ffmpeg metadata file. Runs in your browser; nothing is uploaded.">
+<link rel="canonical" href="https://earmemo.app/tools/audiobook-metadata-viewer">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Audiobook Metadata Viewer &amp; Extractor: M4B, MP3 Tags, Chapters, Cover">
+<meta property="og:description" content="See every tag, chapter and cover inside an M4B, MP3, FLAC or Opus audiobook, and export them as JSON, CSV, a chapter list or an ffmpeg metadata file. Runs in your browser; nothing is uploaded.">
+<meta property="og:url" content="https://earmemo.app/tools/audiobook-metadata-viewer">
+<meta property="og:image" content="https://earmemo.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Audiobook Metadata Viewer &amp; Extractor: M4B, MP3 Tags, Chapters, Cover">
+<meta name="twitter:description" content="See every tag, chapter and cover inside an M4B, MP3, FLAC or Opus audiobook, and export them as JSON, CSV, a chapter list or an ffmpeg metadata file. Runs in your browser; nothing is uploaded.">
+<meta name="twitter:image" content="https://earmemo.app/og.png">
+<meta name="author" content="Fan YANG">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../answer.css">
+<script src="../attribution.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Audiobook Metadata Viewer & Extractor",
+  "description": "See every tag, chapter and cover inside an M4B, MP3, FLAC or Opus audiobook, and export them as JSON, CSV, a chapter list or an ffmpeg metadata file. Runs in your browser; nothing is uploaded.",
+  "inLanguage": "en",
+  "url": "https://earmemo.app/tools/audiobook-metadata-viewer",
+  "dateModified": "2026-12-03",
+  "author": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG",
+    "url": "https://earmemo.app/about",
+    "email": "earmemo@outlook.com",
+    "description": "Independent iOS developer, author of EarMemo"
+  },
+  "publisher": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Audiobook file metadata"
+  },
+  "mentions": {
+    "@type": "SoftwareApplication",
+    "@id": "https://earmemo.app/#app",
+    "name": "EarMemo",
+    "operatingSystem": "iOS 17, iPadOS 17",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://earmemo.app/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "EarMemo",
+    "url": "https://earmemo.app/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I see the chapters in an M4B file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Drop the file on this page. The viewer lists every chapter with its start time and length, says which chapter format the file uses, and exports the list as text, CSV or JSON."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I extract the cover art from an M4B or MP3?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Drop the file here and press Save cover under the image. You get the embedded picture as it is stored, JPEG or PNG, at its full size."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is the narrator stored in an M4B file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no standard narrator tag. Most tools put the narrator in the composer field (©wrt); some use ©nrt or a custom tag. The viewer shows all of them with their raw names."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I export audiobook metadata to a spreadsheet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Select or drop all the files at once, then press CSV (one row per file). It has title, author, narrator, series, length, chapter count and cover for each file, and opens in Numbers, Excel or Google Sheets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I add or fix chapters in an audiobook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Download the FFMETADATA export, edit the chapter titles or start times in a text editor, and write it back with the ffmpeg command on this page. The audio is copied, not re-encoded."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my audiobook uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The page reads the file in your browser tab with JavaScript, and the exports are made in the same tab. You can check by loading the page, turning off Wi-Fi, and dropping a file."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work on an iPhone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Open the page in Safari, tap to choose files, and pick them from the Files app. Exports save to Downloads in the Files app."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "EarMemo",
+      "item": "https://earmemo.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Audiobook Metadata Viewer & Extractor",
+      "item": "https://earmemo.app/tools/audiobook-metadata-viewer"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Audiobook Metadata Viewer & Extractor",
+  "alternateName": [
+    "M4B metadata viewer",
+    "M4B chapter viewer",
+    "Audiobook cover extractor"
+  ],
+  "url": "https://earmemo.app/tools/audiobook-metadata-viewer",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any (runs in a web browser)",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "Shows and exports the tags, chapters and cover art of M4B, M4A, MP3, FLAC, Ogg and Opus files, read locally in the browser.",
+  "author": {
+    "@type": "Person",
+    "@id": "https://earmemo.app/about#person",
+    "name": "Fan YANG"
+  }
+}
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="../"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b>EarMemo</b></a>
+  <nav class="nav">
+    <a href="../#features">Features</a>
+    <a href="../#privacy">Privacy</a>
+    <a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">Download</a>
+    <details class="language-menu"><summary aria-label="Language">English</summary><div><a href="../tools/audiobook-metadata-viewer" lang="en" hreflang="en" aria-current="page">English</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../de/" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+
+<main><div class="container">
+  <p class="crumb"><a href="../">EarMemo</a> › Audiobook Metadata Viewer &amp; Extractor</p>
+  <h1>Audiobook Metadata Viewer &amp; Extractor</h1>
+  <div class="answer"><p>This free audiobook metadata viewer and extractor reads the tags inside an <b>M4B, M4A, MP3, FLAC or Opus</b> file. Drop a book below to see what is written inside it: title, author, narrator, series, description and every other tag, the full chapter list with start times, and the embedded cover.</p><p>Each file exports as <b>JSON</b>, a <b>chapter list</b> (text or CSV) and an <b>FFMETADATA</b> file that ffmpeg can write back after you edit it. The cover saves as an image. Drop a folder's worth of files and the whole lot exports as one CSV, one row per file. The files are read in this browser tab and never leave your device.</p></div>
+  <p class="meta">Last updated 2026-12-03 · Written by Fan YANG, the developer of EarMemo.</p>
+
+  <div class="fc">
+    <label id="mv-drop" class="fc-drop" for="mv-input">
+      <input id="mv-input" type="file" multiple>
+      <span class="fc-drop-main"><b>Drop audiobook files here</b> or <span class="fc-choose">choose files</span></span>
+      <span class="fc-drop-sub">M4B, M4A, MP3, FLAC, Ogg, Opus. Drop a whole book folder's files at once to export them as one spreadsheet. On an iPhone, tap to pick from the Files app.</span>
+    </label>
+    <p class="fc-privacy">Files are read by this page, in this tab. Nothing is uploaded.</p>
+    <div id="mv-all" class="mv-all" hidden><span class="mv-count"></span>
+      <button type="button" class="mv-btn" data-export="csv">CSV (one row per file)</button>
+      <button type="button" class="mv-btn" data-export="json">JSON</button></div>
+    <div id="mv-results" class="fc-results" aria-live="polite"></div>
+    <noscript><p class="fc-note">The viewer needs JavaScript. The table below says where each field is stored, if you want to look with another tool.</p></noscript>
+  </div>
+  <script src="../tools/audio-check.js" defer></script>
+  <script src="../tools/metadata-view.js" defer></script>
+  <h2 id="fields">Where audiobook fields are stored</h2>
+  <p>Audio tags were made for music, so a few audiobook fields have no standard slot. Tools that make audiobooks each pick one, which is why the narrator turns up as the composer in one file and as a custom tag in the next. The viewer shows every tag under its raw name as well, so nothing is hidden behind a guess.</p>
+  <div class="tablewrap"><table class="custom-hl stack"><thead><tr><th>Field</th><th>M4B / M4A</th><th>MP3 (ID3v2)</th><th>FLAC, Ogg, Opus</th></tr></thead><tbody><tr><td>Title</td><td data-label="M4B / M4A">©nam</td><td data-label="MP3 (ID3v2)">TIT2</td><td data-label="FLAC, Ogg, Opus">TITLE</td></tr><tr><td>Author</td><td data-label="M4B / M4A">©ART, album artist aART</td><td data-label="MP3 (ID3v2)">TPE1, album artist TPE2</td><td data-label="FLAC, Ogg, Opus">ARTIST, ALBUMARTIST</td></tr><tr><td>Book title</td><td data-label="M4B / M4A">©alb (album)</td><td data-label="MP3 (ID3v2)">TALB</td><td data-label="FLAC, Ogg, Opus">ALBUM</td></tr><tr><td>Narrator</td><td data-label="M4B / M4A">No standard: ©nrt, or composer ©wrt</td><td data-label="MP3 (ID3v2)">No standard: composer TCOM, or TXXX:NARRATOR</td><td data-label="FLAC, Ogg, Opus">No standard: COMPOSER, PERFORMER or NARRATOR</td></tr><tr><td>Series</td><td data-label="M4B / M4A">No standard: grouping ©grp, movement ©mvn, or a custom ---- tag</td><td data-label="MP3 (ID3v2)">No standard: TIT1, MVNM or TXXX:SERIES</td><td data-label="FLAC, Ogg, Opus">No standard: often SERIES</td></tr><tr><td>Description</td><td data-label="M4B / M4A">desc, ldes</td><td data-label="MP3 (ID3v2)">COMM or TXXX</td><td data-label="FLAC, Ogg, Opus">DESCRIPTION</td></tr><tr><td>Year</td><td data-label="M4B / M4A">©day</td><td data-label="MP3 (ID3v2)">TYER (2.3), TDRC (2.4)</td><td data-label="FLAC, Ogg, Opus">DATE</td></tr><tr><td>Cover</td><td data-label="M4B / M4A">covr</td><td data-label="MP3 (ID3v2)">APIC</td><td data-label="FLAC, Ogg, Opus">Picture block, METADATA_BLOCK_PICTURE</td></tr><tr><td>Chapters</td><td data-label="M4B / M4A">QuickTime chapter track; older files may have only Nero chpl</td><td data-label="MP3 (ID3v2)">CHAP frames</td><td data-label="FLAC, Ogg, Opus">CHAPTER001, CHAPTER001NAME …</td></tr></tbody></table></div><p class="meta" style="border:0;padding:0;margin:-6px 0 18px">Checked 2026-12-03 against files written by ffmpeg 7 and compared with ffprobe's reading of the same files.</p>
+  <h2>What each export is for</h2>
+  <ul><li><b>JSON</b>: everything the viewer found — format, length, every tag with its raw key, the chapters with start and end in seconds. One file per book, or one file for all of them.</li><li><b>CSV (one row per file)</b>: title, author, narrator, series, length, chapter count and cover for each file. Opens in Numbers, Excel or Google Sheets to catalogue a folder of audiobooks.</li><li><b>Chapters .txt</b>: one line per chapter, <code>00:12:34 Chapter title</code>. The format show notes and video descriptions use.</li><li><b>Chapters .csv</b>: index, title, start, end, in both clock time and seconds.</li><li><b>FFMETADATA</b>: ffmpeg's own metadata file, with the main tags and every chapter. Edit it in a text editor and write it back (below).</li><li><b>Cover</b>: the embedded image as it is stored, JPEG or PNG, at full size.</li></ul>
+  <h2 id="ffmetadata">Fixing tags and chapters with the FFMETADATA file</h2>
+  <p>The viewer does not change your file. To rename chapters, move a chapter start or correct the author, download the FFMETADATA file, edit it, and let ffmpeg write a corrected copy. Chapter times are in milliseconds; <code>=</code>, <code>;</code> and <code>#</code> inside a value need a backslash in front.</p>
+  <pre><code>ffmpeg -i "book.m4b" -i "book-ffmetadata.txt" -map 0:a -map "0:v?" -map_metadata 1 -map_chapters 1 -c copy "book-edited.m4b"</code></pre>
+  <p>The same command works for an MP3 (change both file names). <code>-c copy</code> means the audio is not re-encoded, so it takes seconds even for a long book, and <code>-map "0:v?"</code> keeps the cover. Tags that are not in the FFMETADATA file are left out of the copy, so add any you want to keep. ffmpeg is free: <a href="../tools/iphone-audio-file-checker#ffmpeg">how to install it</a>.</p>
+  <h2>What an iPhone player does with these tags</h2>
+  <p>Players use different parts. EarMemo lists books by file name and folder rather than by the title tag, so a book with messy tags still shows the way you named it. From inside the file it takes the cover and the chapters: the QuickTime chapter track in M4B and M4A files and <code>CHAP</code> frames in MP3s. Chapters kept only in the Nero format, and chapter comments in FLAC files, do not show. Other players may sort by the author and title tags instead; this page shows what they will find.</p>
+  <p>Want to know whether a file will play on an iPhone at all? The <a href="../tools/iphone-audio-file-checker">audio file checker</a> answers that and writes the conversion command when it won't. To get a book onto the phone, see <a href="../transfer-audio-to-iphone-without-itunes">how to transfer audio to an iPhone without iTunes</a>.</p>
+  <h2>How the viewer works</h2>
+  <p>It opens the file with your browser's own file reader and reads only the parts that describe it: the MP4 index, the ID3 tag, the FLAC metadata blocks, the Ogg comment packet. A 1 GB audiobook takes about a second. Exports are built in the page and handed to your browser as a download; there is no server behind this page. Load it, turn off Wi-Fi, and it keeps working.</p>
+
+  <div class="honest">
+    <h3>When EarMemo is the wrong choice</h3>
+    <ul><li><b>You want to edit the file in place.</b> The viewer only reads. Edit the FFMETADATA export and write it back with ffmpeg, or use a tag editor such as Mp3tag or Kid3.</li><li><b>Your files are WMA, WAV or AIFF.</b> Their tags are not read here. The <a href="../tools/iphone-audio-file-checker">file checker</a> still says what they are.</li><li><b>The cover is stored as a video frame.</b> Some older M4B tools store the cover as a one-frame video track. The viewer says a cover is there but cannot save that kind.</li><li><b>The book is DRM-protected.</b> Audible and Apple Books purchases are identified but their audio stays locked; neither this page nor EarMemo removes DRM.</li></ul>
+  </div>
+
+  <h2>Questions people actually ask</h2>
+  <details><summary>How do I see the chapters in an M4B file?</summary><p>Drop the file on this page. The viewer lists every chapter with its start time and length, says which chapter format the file uses, and exports the list as text, CSV or JSON.</p></details>
+  <details><summary>How do I extract the cover art from an M4B or MP3?</summary><p>Drop the file here and press Save cover under the image. You get the embedded picture as it is stored, JPEG or PNG, at its full size.</p></details>
+  <details><summary>Where is the narrator stored in an M4B file?</summary><p>There is no standard narrator tag. Most tools put the narrator in the composer field (©wrt); some use ©nrt or a custom tag. The viewer shows all of them with their raw names. <a href="#fields">Field table</a></p></details>
+  <details><summary>How do I export audiobook metadata to a spreadsheet?</summary><p>Select or drop all the files at once, then press CSV (one row per file). It has title, author, narrator, series, length, chapter count and cover for each file, and opens in Numbers, Excel or Google Sheets.</p></details>
+  <details><summary>How do I add or fix chapters in an audiobook?</summary><p>Download the FFMETADATA export, edit the chapter titles or start times in a text editor, and write it back with the ffmpeg command on this page. The audio is copied, not re-encoded. <a href="#ffmetadata">The command</a></p></details>
+  <details><summary>Is my audiobook uploaded?</summary><p>No. The page reads the file in your browser tab with JavaScript, and the exports are made in the same tab. You can check by loading the page, turning off Wi-Fi, and dropping a file.</p></details>
+  <details><summary>Does it work on an iPhone?</summary><p>Yes. Open the page in Safari, tap to choose files, and pick them from the Files app. Exports save to Downloads in the Files app.</p></details>
+
+  <div class="cta-box">
+    <h2>Try it with your own files</h2>
+    <p>EarMemo is free to download and free to keep using within its quota. EarMemo Pro is a single one-time purchase — no subscription, no ads, no account.</p>
+    <p style="margin-top:18px"><a class="btn accent" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=answerpage&mt=8" target="_blank" rel="noopener">Download on the App Store</a></p>
+    <p style="font-size:14px;margin-top:14px"><a href="../pricing.md">Full pricing in plain text</a></p>
+  </div>
+
+  <div class="related">
+    <h3>Related answers</h3>
+    <ul><li><a href="../m4b-audiobook-player-iphone">Play M4B and MP3 audiobooks on iPhone</a></li><li><a href="../transfer-audio-to-iphone-without-itunes">Transfer audio to iPhone without iTunes</a></li><li><a href="../offline-audio-player-no-account">An offline player with no account, no server</a></li></ul>
+  </div>
+</div></main>
+
+<footer class="site-footer"><div class="container">
+  <div class="foot-cols">
+    <div>
+      <a class="brand" href="../" style="color:var(--cream)"><img src="../icon.png" alt="" onerror="this.style.display='none'"><b style="color:var(--cream)">EarMemo</b></a>
+      <p style="color:var(--foot-muted);font-size:14px;margin-top:12px;max-width:30ch">A local-first audio player for iOS. All data stays on your device.</p>
+    </div>
+    <div><h4>Product</h4><ul><li><a href="../#features">Features</a></li><li><a href="../#privacy">Privacy</a></li><li><a href="../#faq">FAQ</a></li></ul></div>
+    <div><h4>Answers</h4><ul><li><a href="../how-to-remember-audiobooks">How to remember what you hear in audiobooks</a></li><li><a href="../m4b-audiobook-player-iphone">Play M4B and MP3 audiobooks on iPhone</a></li><li><a href="../timestamped-audio-notes-markdown">Timestamped notes exported as Markdown</a></li><li><a href="../transfer-audio-to-iphone-without-itunes">Transfer audio to iPhone without iTunes</a></li><li><a href="../offline-audio-player-no-account">An offline player with no account, no server</a></li><li><a href="../does-earmemo-send-my-data">Every network path, and how to check it</a></li><li><a href="../bookmark-audiobook-with-airpods">Bookmark an audiobook with AirPods, without pausing</a></li><li><a href="../lecture-recording-notes-iphone">Timestamped notes on recorded lectures</a></li><li><a href="../bookplayer-alternative-audiobook-notes">BookPlayer alternative for audiobook notes</a></li><li><a href="../noted-vs-earmemo-timestamped-notes">Noted vs EarMemo for timestamped notes</a></li><li><a href="../lectortome-vs-earmemo">LectorTome vs EarMemo</a></li><li><a href="../tools/iphone-audio-file-checker">Will this audio file play on iPhone? (file checker)</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="mailto:earmemo@outlook.com">earmemo@outlook.com</a></li><li><a href="../about">About EarMemo</a></li><li><a href="../privacy">Privacy policy</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">© 2026 EarMemo. All data stays on your device.</div>
+</div></footer>
+</body>
+</html>
