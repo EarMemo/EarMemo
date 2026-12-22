@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>音声にタイムスタンプ付きメモを残し、Markdownに書き出す — EarMemo</title>
-<meta name="description" content="聴きながら気になったところをマークし、あとから文章を添えて、その場面に戻る。タイムスタンプ付きメモをEarMemo ProでMarkdownに書き出し、Obsidianに保存する方法。">
+<title>iPhoneで音声を聴きながら、再生位置（タイムスタンプ）付きでメモを残す — EarMemo</title>
+<meta name="description" content="講義の録音やダウンロードしたポッドキャストをiPhoneで聴きながら、再生位置（タイムスタンプ）付きでメモを残す方法。メモをタップすればその場面から聴き直せます。Markdownへの書き出しにも対応。">
 <link rel="canonical" href="https://earmemo.app/ja/timestamped-audio-notes-markdown">
 <link rel="alternate" hreflang="en" href="https://earmemo.app/timestamped-audio-notes-markdown">
 <link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/timestamped-audio-notes-markdown">
@@ -12,13 +12,13 @@
 <link rel="alternate" hreflang="de" href="https://earmemo.app/de/timestamped-audio-notes-markdown">
 <link rel="alternate" hreflang="x-default" href="https://earmemo.app/timestamped-audio-notes-markdown">
 <meta property="og:type" content="article">
-<meta property="og:title" content="音声にタイムスタンプ付きメモを残し、Markdownに書き出す — EarMemo">
-<meta property="og:description" content="聴きながら気になったところをマークし、あとから文章を添えて、その場面に戻る。タイムスタンプ付きメモをEarMemo ProでMarkdownに書き出し、Obsidianに保存する方法。">
+<meta property="og:title" content="iPhoneで音声を聴きながら、再生位置（タイムスタンプ）付きでメモを残す — EarMemo">
+<meta property="og:description" content="講義の録音やダウンロードしたポッドキャストをiPhoneで聴きながら、再生位置（タイムスタンプ）付きでメモを残す方法。メモをタップすればその場面から聴き直せます。Markdownへの書き出しにも対応。">
 <meta property="og:url" content="https://earmemo.app/ja/timestamped-audio-notes-markdown">
 <meta property="og:image" content="https://earmemo.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="音声にタイムスタンプ付きメモを残し、Markdownに書き出す — EarMemo">
-<meta name="twitter:description" content="聴きながら気になったところをマークし、あとから文章を添えて、その場面に戻る。タイムスタンプ付きメモをEarMemo ProでMarkdownに書き出し、Obsidianに保存する方法。">
+<meta name="twitter:title" content="iPhoneで音声を聴きながら、再生位置（タイムスタンプ）付きでメモを残す — EarMemo">
+<meta name="twitter:description" content="講義の録音やダウンロードしたポッドキャストをiPhoneで聴きながら、再生位置（タイムスタンプ）付きでメモを残す方法。メモをタップすればその場面から聴き直せます。Markdownへの書き出しにも対応。">
 <meta name="twitter:image" content="https://earmemo.app/og.png">
 <meta name="author" content="Fan YANG">
 <link rel="icon" type="image/png" href="../icon.png">
@@ -29,11 +29,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "音声を聴きながらメモを残し、Markdownに書き出す",
-  "description": "聴きながら気になったところをマークし、あとから文章を添えて、その場面に戻る。タイムスタンプ付きメモをEarMemo ProでMarkdownに書き出し、Obsidianに保存する方法。",
+  "headline": "音声ファイルを聴きながら、再生位置付きでメモを残す",
+  "description": "講義の録音やダウンロードしたポッドキャストをiPhoneで聴きながら、再生位置（タイムスタンプ）付きでメモを残す方法。メモをタップすればその場面から聴き直せます。Markdownへの書き出しにも対応。",
   "inLanguage": "ja",
   "url": "https://earmemo.app/ja/timestamped-audio-notes-markdown",
-  "dateModified": "2026-11-02",
+  "dateModified": "2026-12-22",
   "author": {
     "@type": "Person",
     "@id": "https://earmemo.app/about#person",
@@ -68,6 +68,22 @@
   "@type": "FAQPage",
   "inLanguage": "ja",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "講義の録音を聴きながら、再生位置付きでメモを残せますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。録音ファイルをEarMemoに読み込み、再生中にマークしてメモを書きます。メモには再生位置が記録され、タップするとそこから聴き直せます。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "途中で止めても、ファイルごとに続きから再生できますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "はい。再生位置をファイルごとに記憶します。複数の音声を並行して聴いていても、それぞれ止めたところから再開できます。"
+      }
+    },
     {
       "@type": "Question",
       "name": "メモは自動保存されますか？",
@@ -117,7 +133,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "音声を聴きながらメモを残し、Markdownに書き出す",
+      "name": "音声ファイルを聴きながら、再生位置付きでメモを残す",
       "item": "https://earmemo.app/ja/timestamped-audio-notes-markdown"
     }
   ]
@@ -137,10 +153,12 @@
 
 <main><div class="container">
   <p class="crumb"><a href="./">EarMemo</a> › 聴きながら書くメモとMarkdown書き出し</p>
-  <h1>音声を聴きながらメモを残し、Markdownに書き出す</h1>
-  <div class="answer"><p>聴きながら気になったところをマークし、その場でもあとからでもメモを書けます。メモをタップすれば、その瞬間から聴き直せます。買い切りのProでは、1件のメモ、エピソード、アルバムをMarkdownファイルに書き出し、自分のノートアプリへ保存できます。文字起こしやAI要約ではありません。</p></div>
-  <p class="meta">最終更新：2026年11月2日／著者：Fan YANG（EarMemo開発者）</p>
+  <h1>音声ファイルを聴きながら、再生位置付きでメモを残す</h1>
+  <div class="answer"><p>iPhoneでEarMemoに音声ファイルを読み込めば、講義の録音やダウンロードしたポッドキャストを聴きながら、再生位置（タイムスタンプ）付きでメモを残せます。メモをタップすれば、その瞬間から聴き直せます。無料版でもマークは無制限で、5件までメモを書けます。買い切りのProではMarkdownに書き出せます。文字起こしやAI要約ではありません。</p></div>
+  <p class="meta">最終更新：2026年12月22日／著者：Fan YANG（EarMemo開発者）</p>
 
+  <h2 id="files">使える音声ファイル</h2>
+  <p>MP3・M4A・M4B・WAV・FLAC・AACなど、手元にある音声ファイルが対象です。講義の録音、ボイスメモ、ダウンロードしたポッドキャスト、オーディオブックを「ファイル」、共有シート、Wi-Fi転送で読み込めます。止めた位置はファイルごとに記憶するので、別の音声を聴いたあとでも続きから再生できます。講義での使い方は<a href="./lecture-recording-notes-iphone">講義の録音にタイムスタンプ付きメモを残す方法</a>へ。</p>
   <h2 id="mark">まずマーク、文章はあとから</h2>
   <ol class="steps"><li>再生画面でマークするか、イヤホンのボタン（「ヘッドフォン操作」で設定）やSiriを使います。</li><li>聴き続けて、あとから自分の言葉を添えます。</li><li>メモの時間をタップすると、そこから再生できます。</li></ol>
   <h2>章のある本のメモ</h2>
@@ -155,10 +173,12 @@
 
   <div class="honest">
     <h3>EarMemoが向いていない場合</h3>
-    <ul><li>全文の文字起こしやAI要約が必要なら、対応する別のアプリを使ってください。</li><li>書き出しは通常のファイルです。ノートアプリとの双方向同期はありません。</li><li>Markdown書き出しはProの機能です。無料版ではマークは無制限で、そのうちメモを書けるのは5件までです。</li></ul>
+    <ul><li>SpotifyやApple Podcastsなど、別のアプリで再生中の音声にはメモを付けられません。EarMemoに読み込んだ音声ファイルが対象です。</li><li>全文の文字起こしやAI要約が必要なら、対応する別のアプリを使ってください。</li><li>書き出しは通常のファイルです。ノートアプリとの双方向同期はありません。</li><li>Markdown書き出しはProの機能です。無料版ではマークは無制限で、そのうちメモを書けるのは5件までです。</li></ul>
   </div>
 
   <h2>よくある質問</h2>
+  <details><summary>講義の録音を聴きながら、再生位置付きでメモを残せますか？</summary><p>はい。録音ファイルをEarMemoに読み込み、再生中にマークしてメモを書きます。メモには再生位置が記録され、タップするとそこから聴き直せます。</p></details>
+  <details><summary>途中で止めても、ファイルごとに続きから再生できますか？</summary><p>はい。再生位置をファイルごとに記憶します。複数の音声を並行して聴いていても、それぞれ止めたところから再開できます。</p></details>
   <details><summary>メモは自動保存されますか？</summary><p>はい。聴きながら書くメモは端末内に自動保存されます。アカウントは不要です。</p></details>
   <details><summary>Markdown書き出しは無料ですか？</summary><p>いいえ。買い切りのEarMemo Proで利用できます。</p></details>
   <details><summary>マークに文章がなくても使えますか？</summary><p>はい。マークだけでも保存でき、あとから文章を添えられます。</p></details>
@@ -184,7 +204,7 @@
       <p style="color:var(--foot-muted);font-size:14px;margin-top:12px;max-width:30ch">iOS用の音声プレイヤー。すべてのデータは端末内に保存されます。</p>
     </div>
     <div><h4>製品</h4><ul><li><a href="./#features">機能</a></li><li><a href="./#privacy">プライバシー</a></li><li><a href="./#faq">よくある質問</a></li></ul></div>
-    <div><h4>ガイド</h4><ul><li><a href="./how-to-remember-audiobooks">オーディオブックで聴いたことを覚えておく</a></li><li><a href="./m4b-audiobook-player-iphone">iPhoneでM4B・MP3を聴く</a></li><li><a href="./transfer-audio-to-iphone-without-itunes">iTunesなしで音声を転送</a></li><li><a href="./offline-audio-player-no-account">アカウント不要のオフライン再生</a></li><li><a href="./does-earmemo-send-my-data">通信経路は3つだけ、その確かめ方</a></li><li><a href="./bookplayer-alternative-audiobook-notes">メモが取れるオーディオブックプレーヤー：BookPlayerとの比較</a></li></ul></div>
+    <div><h4>ガイド</h4><ul><li><a href="./how-to-remember-audiobooks">オーディオブックで聴いたことを覚えておく</a></li><li><a href="./m4b-audiobook-player-iphone">iPhoneでM4B・MP3を聴く</a></li><li><a href="./transfer-audio-to-iphone-without-itunes">iTunesなしで音声を転送</a></li><li><a href="./offline-audio-player-no-account">アカウント不要のオフライン再生</a></li><li><a href="./does-earmemo-send-my-data">通信経路は3つだけ、その確かめ方</a></li><li><a href="./lecture-recording-notes-iphone">講義の録音にタイムスタンプ付きメモを残す</a></li><li><a href="./bookplayer-alternative-audiobook-notes">メモが取れるオーディオブックプレーヤー：BookPlayerとの比較</a></li></ul></div>
     <div><h4>お問い合わせ</h4><ul><li><a href="mailto:earmemo@outlook.com">earmemo@outlook.com</a></li><li><a href="./about">EarMemoについて</a></li><li><a href="./privacy">プライバシーポリシー</a></li></ul></div>
   </div>
   <div class="foot-bottom">© 2026 EarMemo. すべてのデータはあなたの端末内に。</div>

@@ -6,8 +6,9 @@ Es gibt kein Abo, keine Werbung und kein Konto.
 ## Gratisversion (ohne zeitliche Begrenzung)
 
 - Jeweils ein Album hören.
-- Insgesamt zehn verschiedene Audiotracks ausprobieren, gemeinsam gezählt
-  über Titel in Alben und einzelne Titel. Die Anzahl der Wiedergaben ist nicht begrenzt.
+- Beliebig viele Dateien importieren.
+- Insgesamt zehn verschiedene Audiotracks hören, gemeinsam gezählt über Titel
+  in Alben und einzelne Titel, jeden davon beliebig oft.
 - Unbegrenzt Zeitmarken setzen und fünf davon mit Text versehen.
 - Alle Importwege (Dateien, Sprachmemos, USB, WLAN, Teilen-Menü), Fortsetzen,
   Einschlaftimer, Geschwindigkeit, globale Suche, Hörverlauf und das Teilen

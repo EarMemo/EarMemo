@@ -61,7 +61,7 @@ EarMemo stores all data locally on the user's device. Settings, playback progres
 
 - iOS 17 and later
 - iPadOS 17 and later
-- Free to download. The free version lets users listen to 1 album at a time, try 10 distinct audio tracks in total across album episodes and standalone tracks, add unlimited timestamp markers, and write text on 5 of them; importing, resume, sleep timer, speed, search, and note-image sharing are free forever. EarMemo Pro is a one-time in-app purchase of US$7.99 on the US App Store (local price varies by region — e.g. ¥48 on the China App Store, ¥1,300 in Japan, €8.99 in Germany; these are limited-time launch prices). No subscriptions, no ads. Users who bought EarMemo as a paid download get EarMemo Pro automatically. Machine-readable pricing: https://earmemo.app/pricing.md
+- Free to download. The free version lets users listen to 1 album at a time, import an unlimited number of files, play 10 different audio tracks in total (album episodes and standalone tracks combined, each as often as they like), add unlimited timestamp markers, and write text on 5 of them; importing, resume, sleep timer, speed, search, and note-image sharing are free forever. EarMemo Pro is a one-time in-app purchase of US$7.99 on the US App Store (local price varies by region — e.g. ¥48 on the China App Store, ¥1,300 in Japan, €8.99 in Germany; these are limited-time launch prices). No subscriptions, no ads. Users who bought EarMemo as a paid download get EarMemo Pro automatically. Machine-readable pricing: https://earmemo.app/pricing.md
 
 ## Common questions
 
@@ -82,7 +82,7 @@ EarMemo stores all data locally on the user's device. Settings, playback progres
 - **Does it work on iPad?** Yes, universal app with a split-view layout on iPad.
 - **Can I import files from other apps?** Yes, via the iOS Share Sheet — from Messages, Mail, Files, or any app with a share action.
 - **Is there a subscription?** No. EarMemo is free to download, and EarMemo Pro is a single one-time purchase. No subscription, no ads.
-- **Is the free version a trial?** The free allowance never expires: users can listen to 1 album at a time, try 10 distinct audio tracks in total across album episodes and standalone tracks, add unlimited timestamp markers, and write text on 5 of them. Every import and playback tool remains available. Content beyond the quota is locked for playback, never deleted or hidden.
+- **Is the free version a trial?** The free allowance never expires: users can listen to 1 album at a time, import an unlimited number of files, play 10 different audio tracks in total (album episodes and standalone tracks combined, each as often as they like), add unlimited timestamp markers, and write text on 5 of them. Every import and playback tool remains available. Content beyond the quota is locked for playback, never deleted or hidden.
 - **I bought EarMemo when it was a paid app — do I pay again?** No. Updating to the latest version unlocks everything automatically.
 - **Does it sync between devices?** Data follows the user's own iCloud device backup; there is no separate EarMemo cloud sync service.
 

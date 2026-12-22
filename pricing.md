@@ -5,8 +5,9 @@ There is no subscription, no advertising, and no account.
 
 ## Free version (free forever, not a time-limited trial)
 - Listen to 1 album at a time.
-- Try 10 distinct audio tracks in total, shared across album episodes and
-  standalone tracks.
+- Import as many files as you like. There is no limit on imports.
+- Play 10 different audio tracks in total (album episodes and standalone
+  tracks combined), each as often as you want.
 - Add unlimited timestamp markers and write text on 5 of them.
 - Every import method (Files, Voice Memos, USB, Wi-Fi browser transfer, share
   sheet), resume playback, sleep timer, playback speed, global search,

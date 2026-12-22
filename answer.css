@@ -108,6 +108,18 @@ details p{color:var(--ink-2);margin-bottom:0;}
   h2{font-size:23px;}
   body{font-size:16.5px;}
   .nav > a:not(.btn){display:none;}
+  /* Same compact header as home.css, so the button stays on one line and off the logo. */
+  .site-header .container{padding-left:16px;padding-right:16px;}
+  .brand{flex-shrink:0;gap:8px;}
+  .brand img{width:28px;height:28px;border-radius:6px;}
+  .brand b{font-size:17px;}
+  .nav{gap:12px;}
+  .nav .btn{padding:8px 14px;font-size:14px;white-space:nowrap;}
+}
+@media(max-width:350px){
+  .brand img{display:none;}
+  .nav{gap:8px;}
+  .nav .btn{padding:8px 12px;}
 }
 
 /* Native language menu works without JavaScript and keeps long locale names

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EarMemo — 手元のMP3・M4Bを続きから再生、聴きながらメモ</title>
-<meta name="description" content="手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。止めたところから続きを聴けて、気になった瞬間にメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。">
+<title>EarMemo — MP3・M4Bを続きから再生、聴きながら再生位置付きメモ</title>
+<meta name="description" content="手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。ファイルごとに止めたところから再開でき、聴きながら再生位置（タイムスタンプ）付きでメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。">
 <link rel="canonical" href="https://earmemo.app/ja/">
 <link rel="alternate" hreflang="en" href="https://earmemo.app/">
 <link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/">
@@ -15,14 +15,14 @@
 <!-- <meta name="msvalidate.01" content="PASTE_FROM_BING"> -->
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="EarMemo — 手元のMP3・M4Bを続きから再生、聴きながらメモ">
-<meta property="og:description" content="手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。止めたところから続きを聴けて、気になった瞬間にメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。">
+<meta property="og:title" content="EarMemo — MP3・M4Bを続きから再生、聴きながら再生位置付きメモ">
+<meta property="og:description" content="手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。ファイルごとに止めたところから再開でき、聴きながら再生位置（タイムスタンプ）付きでメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。">
 <meta property="og:url" content="https://earmemo.app/ja/">
 <meta property="og:image" content="https://earmemo.app/og.png">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="EarMemo — 手元のMP3・M4Bを続きから再生、聴きながらメモ">
-<meta name="twitter:description" content="手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。止めたところから続きを聴けて、気になった瞬間にメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。">
+<meta name="twitter:title" content="EarMemo — MP3・M4Bを続きから再生、聴きながら再生位置付きメモ">
+<meta name="twitter:description" content="手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。ファイルごとに止めたところから再開でき、聴きながら再生位置（タイムスタンプ）付きでメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。">
 <meta name="twitter:image" content="https://earmemo.app/og.png">
 
 <link rel="icon" type="image/png" href="../icon.png">
@@ -37,7 +37,7 @@
   "alternateName": [
     "EarMemo App"
   ],
-  "description": "手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。止めたところから続きを聴けて、気になった瞬間にメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。",
+  "description": "手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。ファイルごとに止めたところから再開でき、聴きながら再生位置（タイムスタンプ）付きでメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。",
   "applicationCategory": "MultimediaApplication",
   "applicationSubCategory": "Audio Player",
   "operatingSystem": "iOS 17, iPadOS 17",
@@ -191,7 +191,7 @@
       "name": "無料版は期間限定のお試しですか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "無料枠に期限はありません。再生できるアルバムは同時に1つ、試せる音声ファイルはアルバム内のエピソードと個別の音声を合わせて計10本。再生回数の制限ではありません。マークは無制限で、そのうち5件にメモを書けます。読み込みと再生の機能はすべて使えます。枠を超えた項目も表示・削除でき、EarMemo Proを買い切りで購入すると再生できるようになります。"
+        "text": "無料枠に期限はありません。再生できるアルバムは同時に1つ、ファイルの読み込みは無制限で、聴ける音声はアルバム内のエピソードと個別の音声を合わせて累計10本。その10本は何度でも聴き直せます。マークは無制限で、そのうち5件にメモを書けます。読み込みと再生の機能はすべて使えます。枠を超えた項目も表示・削除でき、EarMemo Proを買い切りで購入すると再生できるようになります。"
       }
     },
     {
@@ -230,7 +230,7 @@
     <div class="ch-body">
       <div class="hero-copy">
         <h1>手元の音声を、じっくり聴く。</h1>
-        <p class="lead">手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。止めたところから続きを聴けて、気になった瞬間にメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。</p>
+        <p class="lead">手元のMP3・M4Bのオーディオブックや講義、録音をiPhoneで再生。ファイルごとに止めたところから再開でき、聴きながら再生位置（タイムスタンプ）付きでメモを残せます。AirPodsのボタンを押すだけでもマークできます。再生にアカウントやインターネット接続は要りません。</p>
         <div class="cta">
           <a class="btn" href="https://apps.apple.com/app/apple-store/id6771007097?pt=128926686&ct=officialsite&mt=8" target="_blank" rel="noopener">App Storeから無料でダウンロード</a>
         </div>
@@ -401,7 +401,7 @@
     <div class="ch-body narrow">
       <p class="eyebrow">料金</p>
       <h2>無料でダウンロード。すべての機能は買い切りで。</h2>
-      <p class="lead">無料でダウンロードして、自分のペースで。再生できるアルバムは同時に1つ、試せる音声ファイルはアルバム内のエピソードと個別の音声を合わせて計10本。再生回数の制限ではありません。マークは無制限で、そのうち5件にメモを書けます。読み込みと再生の機能はすべて無料です。EarMemo Proは日本のApp Storeで1,300円の買い切りで、すべての機能が使えるようになります。サブスクリプションも広告もありません。</p>
+      <p class="lead">無料でダウンロードして、自分のペースで。再生できるアルバムは同時に1つ、ファイルの読み込みは無制限で、聴ける音声はアルバム内のエピソードと個別の音声を合わせて累計10本。その10本は何度でも聴き直せます。マークは無制限で、そのうち5件にメモを書けます。読み込みと再生の機能はすべて無料です。EarMemo Proは日本のApp Storeで1,300円の買い切りで、すべての機能が使えるようになります。サブスクリプションも広告もありません。</p>
     </div>
   </section>
 
@@ -450,7 +450,7 @@
       </details>
       <details>
         <summary>無料版は期間限定のお試しですか？</summary>
-        <p>無料枠に期限はありません。再生できるアルバムは同時に1つ、試せる音声ファイルはアルバム内のエピソードと個別の音声を合わせて計10本。再生回数の制限ではありません。マークは無制限で、そのうち5件にメモを書けます。読み込みと再生の機能はすべて使えます。枠を超えた項目も表示・削除でき、EarMemo Proを買い切りで購入すると再生できるようになります。</p>
+        <p>無料枠に期限はありません。再生できるアルバムは同時に1つ、ファイルの読み込みは無制限で、聴ける音声はアルバム内のエピソードと個別の音声を合わせて累計10本。その10本は何度でも聴き直せます。マークは無制限で、そのうち5件にメモを書けます。読み込みと再生の機能はすべて使えます。枠を超えた項目も表示・削除でき、EarMemo Proを買い切りで購入すると再生できるようになります。</p>
       </details>
       <details>
         <summary>以前の有料版を購入しました。再購入は必要ですか？</summary>
