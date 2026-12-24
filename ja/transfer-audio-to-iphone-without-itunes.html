@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>iTunesなしで音声を転送 — EarMemo</title>
-<meta name="description" content="Wi-Fiのブラウザ転送、ファイル、共有シート、Finder。手元の音声をiPhoneのEarMemoに取り込む方法と使い分け。">
+<title>パソコンの音声（MP3・M4B）をiTunesなしでiPhoneに入れて再生する方法 — EarMemo</title>
+<meta name="description" content="パソコンのMP3やM4BをiTunesなしでiPhoneに入れる3つの方法。Wi-Fi転送、クラウド、USBケーブルの使い分けと手順、VLCとEarMemoの選び方。WindowsでもMacでも使えます。">
 <link rel="canonical" href="https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes">
 <link rel="alternate" hreflang="en" href="https://earmemo.app/transfer-audio-to-iphone-without-itunes">
 <link rel="alternate" hreflang="zh-Hans" href="https://earmemo.app/zh/transfer-audio-to-iphone-without-itunes">
@@ -13,13 +13,13 @@
 <link rel="alternate" hreflang="zh-Hant" href="https://earmemo.app/zh-hant/transfer-audio-to-iphone-without-itunes">
 <link rel="alternate" hreflang="x-default" href="https://earmemo.app/transfer-audio-to-iphone-without-itunes">
 <meta property="og:type" content="article">
-<meta property="og:title" content="iTunesなしで音声を転送 — EarMemo">
-<meta property="og:description" content="Wi-Fiのブラウザ転送、ファイル、共有シート、Finder。手元の音声をiPhoneのEarMemoに取り込む方法と使い分け。">
+<meta property="og:title" content="パソコンの音声（MP3・M4B）をiTunesなしでiPhoneに入れて再生する方法 — EarMemo">
+<meta property="og:description" content="パソコンのMP3やM4BをiTunesなしでiPhoneに入れる3つの方法。Wi-Fi転送、クラウド、USBケーブルの使い分けと手順、VLCとEarMemoの選び方。WindowsでもMacでも使えます。">
 <meta property="og:url" content="https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes">
 <meta property="og:image" content="https://earmemo.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="iTunesなしで音声を転送 — EarMemo">
-<meta name="twitter:description" content="Wi-Fiのブラウザ転送、ファイル、共有シート、Finder。手元の音声をiPhoneのEarMemoに取り込む方法と使い分け。">
+<meta name="twitter:title" content="パソコンの音声（MP3・M4B）をiTunesなしでiPhoneに入れて再生する方法 — EarMemo">
+<meta name="twitter:description" content="パソコンのMP3やM4BをiTunesなしでiPhoneに入れる3つの方法。Wi-Fi転送、クラウド、USBケーブルの使い分けと手順、VLCとEarMemoの選び方。WindowsでもMacでも使えます。">
 <meta name="twitter:image" content="https://earmemo.app/og.png">
 <meta name="author" content="Fan YANG">
 <link rel="icon" type="image/png" href="../icon.png">
@@ -30,11 +30,11 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "iTunesを使わずにiPhoneへ音声を転送する方法",
-  "description": "Wi-Fiのブラウザ転送、ファイル、共有シート、Finder。手元の音声をiPhoneのEarMemoに取り込む方法と使い分け。",
+  "headline": "パソコンの音声ファイルを、iTunesを使わずにiPhoneに入れて再生する方法",
+  "description": "パソコンのMP3やM4BをiTunesなしでiPhoneに入れる3つの方法。Wi-Fi転送、クラウド、USBケーブルの使い分けと手順、VLCとEarMemoの選び方。WindowsでもMacでも使えます。",
   "inLanguage": "ja",
   "url": "https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes",
-  "dateModified": "2026-11-02",
+  "dateModified": "2026-12-24",
   "author": {
     "@type": "Person",
     "@id": "https://earmemo.app/about#person",
@@ -71,26 +71,26 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "ケーブルは必要ですか？",
+      "name": "WindowsのパソコンからiPhoneに音声を入れられますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Wi-Fi転送や共有シートなら不要です。Finderのファイル共有にはUSB接続を使えます。"
+        "text": "はい。Wi-Fi転送はパソコンのブラウザだけで使えるので、WindowsでもMacでも手順は同じです。USBケーブルを使う場合、WindowsではiTunesの代わりにAppleデバイスアプリを使えます。"
       }
     },
     {
       "@type": "Question",
-      "name": "転送にアカウントは必要ですか？",
+      "name": "ケーブルなしで転送できますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "EarMemoのアカウントはありません。Wi-Fi転送はローカルネットワーク内で行います。"
+        "text": "はい。Wi-Fi転送かクラウドを使えば、ケーブルは不要です。Wi-Fi転送では、iPhoneとパソコンを同じWi-Fiにつなぎます。"
       }
     },
     {
       "@type": "Question",
-      "name": "インターネットは必要ですか？",
+      "name": "転送した音声はインターネットにアップロードされますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Wi-Fi転送に必要なのは、パソコンと同じWi-Fiへの接続だけです。クラウド上のファイルを取得する場合は、そのファイルプロバイダ側でインターネットが必要になることがあります。"
+        "text": "Wi-Fi転送ではアップロードされません。ファイルはパソコンからiPhoneへ、ローカルネットワークの中で直接送られます。アカウントの登録も不要です。"
       }
     },
     {
@@ -98,7 +98,23 @@
       "name": "フォルダごと取り込めますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "はい。ファイルアプリからのフォルダ読み込みは階層を保持するので、複数トラックの本もまとめられます。"
+        "text": "はい。Wi-Fi転送でも「ファイル」からの読み込みでも、フォルダの構成を保ったまま取り込めます。複数のファイルに分かれた本も、1つのアルバムにまとまります。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "どの形式のファイルを入れられますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "EarMemoはMP3、M4A、M4B、AAC、FLAC、WAV、AIFF、CAFに対応しています。MP4、MOV、M4Vの動画は、音声だけを再生します。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "ファイルの大きさや数に制限はありますか？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wi-Fi転送では、1ファイル4GBまで、1回に2,000ファイルまでです。無料版でも読み込める数に制限はありません。聴けるのは同時に1アルバム、音声は累計10本までで、その10本は何度でも聴き直せます。Proは買い切りです。"
       }
     }
   ]
@@ -118,8 +134,68 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "iTunesを使わずにiPhoneへ音声を転送する方法",
+      "name": "パソコンの音声ファイルを、iTunesを使わずにiPhoneに入れて再生する方法",
       "item": "https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "パソコンの音声ファイルを、iTunesを使わずにWi-FiでiPhoneに入れて再生する",
+  "inLanguage": "ja",
+  "totalTime": "PT5M",
+  "tool": [
+    {
+      "@type": "HowToTool",
+      "name": "iOS 17以降のiPhoneまたはiPad"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "EarMemo"
+    },
+    {
+      "@type": "HowToTool",
+      "name": "同じWi-Fiにつないだパソコン"
+    }
+  ],
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "iPhoneにEarMemoを入れる",
+      "text": "App Storeから無料でダウンロードします。iOS 17以降に対応しています。",
+      "url": "https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes#wifi"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Wi-Fi転送を開始する",
+      "text": "右上の「⋯」→「Wi-Fi転送」で「転送を開始」をタップします。初回は「ローカルネットワーク」へのアクセスを許可します。",
+      "url": "https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes#wifi"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "パソコンのブラウザでアドレスを開く",
+      "text": "iPhoneと同じWi-Fiにつないだパソコンで、表示されたアドレスを開きます。",
+      "url": "https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes#wifi"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "ファイルかフォルダをドラッグする",
+      "text": "フォルダは1つのアルバムになります。終わるまで、iPhoneの転送画面は開いたままにします。",
+      "url": "https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes#wifi"
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "音声をタップして再生する",
+      "text": "転送画面を閉じて、音声をタップします。次に開いたときは、止めたところから聴けます。",
+      "url": "https://earmemo.app/ja/transfer-audio-to-iphone-without-itunes#wifi"
     }
   ]
 }
@@ -138,20 +214,29 @@
 
 <main><div class="container">
   <p class="crumb"><a href="./">EarMemo</a> › iTunesなしで音声を転送</p>
-  <h1>iTunesを使わずにiPhoneへ音声を転送する方法</h1>
-  <div class="answer"><p>パソコンからなら、EarMemoのWi-Fi転送をオンにして、同じWi-Fiにつないだパソコンのブラウザで表示されたアドレスを開き、ファイルをドラッグします。iPhoneの中にあるファイルは「ファイル」から読み込むか、別のアプリの共有シートからEarMemoに送れます。MacではFinderのUSBファイル共有も使えます。</p></div>
-  <p class="meta">最終更新：2026年11月2日／著者：Fan YANG（EarMemo開発者）</p>
+  <h1>パソコンの音声ファイルを、iTunesを使わずにiPhoneに入れて再生する方法</h1>
+  <div class="answer"><p>iTunesがなくても、パソコンのMP3やM4BはiPhoneに入れて再生できます。手軽なのは、Wi-Fi転送ができるプレイヤーアプリ（VLC、<b>EarMemo</b>など）を使う方法です。同じWi-Fiにつないだパソコンのブラウザに、ファイルをドラッグするだけで入ります。数ファイルならクラウド、Wi-Fiが使えないときはUSBケーブルも使えます。</p></div>
+  <p class="meta">最終更新：2026年12月24日／著者：Fan YANG（EarMemo開発者）</p>
 
-  <h2>方法を選ぶ</h2>
-  <div class="tablewrap"><table><thead><tr><th>ファイルの場所</th><th>取り込み方</th></tr></thead><tbody><tr><td>パソコン、同じWi-Fiに接続可能</td><td>Wi-Fi転送</td></tr><tr><td>iCloud Drive、USB、対応ファイルプロバイダ</td><td>ファイルアプリから読み込み</td></tr><tr><td>メール、メッセージなどの添付</td><td>共有シート → EarMemo</td></tr><tr><td>MacとUSBケーブル</td><td>Finderのファイル共有</td></tr></tbody></table></div>
-  <h2 id="wifi">Wi-Fiでパソコンから転送</h2>
-  <ol class="steps"><li>iPhoneとパソコンを同じWi-Fiにつなぎます。</li><li>EarMemoのWi-Fi転送を開きます。初回は「ローカルネットワーク」へのアクセスを許可します。</li><li>パソコンのブラウザで、アプリに表示されたアドレスを開きます。</li><li>ファイルをドラッグし、転送が終わってから転送画面を閉じます。</li></ol>
-  <h2>ブラウザから開けないとき</h2>
-  <ul><li>アプリに現在表示されているアドレスを使い、iPhone側で転送画面を開いたままにします。</li><li>iOSの設定で、EarMemoの「ローカルネットワーク」がオンになっているか確認します。</li><li>ゲストWi-Fiの端末隔離などで機器同士が通信できない場合は、別のWi-FiやUSBを使います。</li></ul>
-  <h2 id="files">ファイル・共有シート・USB</h2>
-  <p>「ファイル」からフォルダを取り込むと階層を保持できます。音声を共有できるアプリなら「共有 → EarMemo」も使えます。MacではFinderでiPhoneを選び、ファイル共有からコピーします。クラウド上だけにあるファイルは、ファイルプロバイダがダウンロードしてから読み込みます。</p>
-  <h2>転送とプライバシー</h2>
-  <p>Wi-Fi転送は自分でオンにしたときだけ起動し、ローカルネットワーク内で行います。開発者のサーバーを経由しません。取り込んだあとは、オフラインで再生できます。<a href="./offline-audio-player-no-account">データを端末内に保存する仕組み</a>も確認してください。</p>
+  <h2>3つの方法と選び方</h2>
+  <div class="tablewrap"><table><thead><tr><th>方法</th><th>向いている場合</th><th>使うもの</th></tr></thead><tbody><tr><td>Wi-Fi転送</td><td>フォルダごと、まとめて入れたい</td><td>VLC、EarMemoなどのアプリとパソコンのブラウザ</td></tr><tr><td>クラウド</td><td>数ファイルだけ入れたい</td><td>iCloud Drive、Google ドライブ、Dropboxなどと「ファイル」アプリ</td></tr><tr><td>USBケーブル</td><td>Wi-Fiが使えない、容量が大きい</td><td>WindowsはAppleデバイス、MacはFinder</td></tr></tbody></table></div>
+  <p>どの方法でも、音声はプレイヤーアプリの中に入ります。標準の「ミュージック」アプリの曲としては追加されません。</p>
+  <h2 id="vlc">VLCとEarMemo、どちらを使うか</h2>
+  <div class="tablewrap"><table><thead><tr><th>聴きたいもの</th><th>向いているアプリ</th><th>理由</th></tr></thead><tbody><tr><td>音楽や動画、いろいろな形式のファイル</td><td>VLC</td><td>無料で、対応形式が多く、動画も再生できます。</td></tr><tr><td>講義、オーディオブック、語学の音声</td><td>EarMemo</td><td>ファイルごとに続きから再生し、聴きながら再生位置付きのメモを残せます。M4Bのチャプターにも対応しています。</td></tr></tbody></table></div><p class="meta" style="border:0;padding:0;margin:-6px 0 18px">VLCの説明はApp Storeの記載によるものです（2026年12月24日確認）。</p>
+  <h2 id="wifi">Wi-Fiでパソコンから入れる手順</h2>
+  <p>EarMemoの場合の手順です。WindowsでもMacでも同じで、パソコンにソフトを入れる必要はありません。</p>
+  <ol class="steps"><li><b>iPhoneにEarMemoを入れます。</b>App Storeから無料でダウンロードできます。iOS 17以降に対応しています。</li><li><b>右上の「⋯」→「Wi-Fi転送」で「転送を開始」をタップします。</b>初回は「ローカルネットワーク」へのアクセスを許可します。</li><li><b>パソコンのブラウザで、表示されたアドレスを開きます。</b>iPhoneとパソコンは、同じWi-Fiにつないでおきます。</li><li><b>ファイルかフォルダをドラッグします。</b>フォルダは1つのアルバムになります。終わるまで、iPhoneの転送画面は開いたままにします。</li><li><b>転送画面を閉じて、音声をタップすると再生が始まります。</b>次に開いたときは、止めたところから聴けます。</li></ol>
+  <figure class="shot"><div class="shot-frame"><img src="../img/ja/wifi.webp" alt="EarMemoのWi-Fi転送画面。サービス稼働中で、QRコードとパソコンのブラウザで開くアドレスが表示されている" width="900" height="1956" loading="lazy" decoding="async"></div><figcaption>パソコンで開くアドレスとQRコード。「サービスを停止」で転送を終了します。</figcaption></figure>
+  <h3>ブラウザから開けないとき</h3>
+  <ul><li>アプリに現在表示されているアドレスを使い、iPhone側で転送画面を開いたままにします。</li><li>iOSの設定で、EarMemoの「ローカルネットワーク」がオンになっているか確認します。</li><li>ゲストWi-Fiなどで機器同士が通信できない場合は、別のWi-FiかUSBケーブルを使います。</li></ul>
+  <h2 id="files">クラウドを使う手順</h2>
+  <ol class="steps"><li>パソコンで、iCloud DriveやGoogle ドライブ、Dropboxに音声ファイルを入れます。</li><li>iPhoneの「ファイル」アプリで、そのファイルが見えるか確認します。</li><li>EarMemoの「⋯」→「音声／動画を読み込む」で選びます。フォルダごとなら「フォルダを読み込む」を使います。</li></ol>
+  <p>USBメモリをiPhoneに直接つないだときも、同じ手順で読み込めます。メールやメッセージで届いた音声は、共有メニューからEarMemoを選びます。</p>
+  <h2 id="usb">USBケーブルを使う手順</h2>
+  <ul><li><b>Windows：</b>Microsoft Storeの「Appleデバイス」アプリでiPhoneを選び、「ファイル」からEarMemoに音声ファイルを追加します。</li><li><b>Mac：</b>FinderでiPhoneを選び、「ファイル」タブのEarMemoに音声ファイルをドラッグします。</li></ul>
+  <h2 id="safety">Wi-Fi転送は、信頼できるWi-Fiで</h2>
+  <p>転送をオンにしている間は、同じWi-Fiにいるほかの人も転送ページを開いてファイルを送れます。自宅など、信頼できるWi-Fiで使い、終わったら転送画面を閉じてください。カフェやホテル、職場の共用Wi-Fiでは、クラウドかUSBケーブルをおすすめします。</p>
+  <p>ファイルはローカルネットワークの中で直接送られ、開発者のサーバーを経由しません。取り込んだあとは、オフラインで再生できます。<a href="./offline-audio-player-no-account">データを端末内に保存する仕組み</a>も確認してください。</p>
 
   <h2 id="by-source">提供元ごとの手順</h2>
   <p>ファイルの配り方は提供元ごとに違います。各ガイドは、その提供元のダウンロードボタンから iPhone で聴くところまでを順に説明します。</p>
@@ -159,14 +244,16 @@
 
   <div class="honest">
     <h3>EarMemoが向いていない場合</h3>
-    <ul><li>配信アプリの中だけで聴ける音声は、ファイルとして取り出せなければ転送できません。</li><li>DRM保護付きの購入品は、コピーできてもEarMemoでは再生できません。</li><li>公衆Wi-Fiやゲストネットワークで端末同士の通信が遮断されている場合、Wi-Fi転送は使えません。</li></ul>
+    <ul><li><b>「ミュージック」アプリに曲として入れたい場合。</b>FinderやAppleデバイスでの同期が必要です。</li><li><b>配信アプリの中だけで聴ける音声の場合。</b>ファイルとして取り出せなければ転送できません。</li><li><b>DRM保護付きの購入品の場合。</b>コピーできても、EarMemoでは再生できません。</li><li><b>無料のまま、たくさんのファイルを聴きたい場合。</b>EarMemoの無料版で聴ける音声は累計10本までです。VLCは無料で使えます。</li></ul>
   </div>
 
   <h2>よくある質問</h2>
-  <details><summary>ケーブルは必要ですか？</summary><p>Wi-Fi転送や共有シートなら不要です。Finderのファイル共有にはUSB接続を使えます。</p></details>
-  <details><summary>転送にアカウントは必要ですか？</summary><p>EarMemoのアカウントはありません。Wi-Fi転送はローカルネットワーク内で行います。</p></details>
-  <details><summary>インターネットは必要ですか？</summary><p>Wi-Fi転送に必要なのは、パソコンと同じWi-Fiへの接続だけです。クラウド上のファイルを取得する場合は、そのファイルプロバイダ側でインターネットが必要になることがあります。</p></details>
-  <details><summary>フォルダごと取り込めますか？</summary><p>はい。ファイルアプリからのフォルダ読み込みは階層を保持するので、複数トラックの本もまとめられます。</p></details>
+  <details><summary>WindowsのパソコンからiPhoneに音声を入れられますか？</summary><p>はい。Wi-Fi転送はパソコンのブラウザだけで使えるので、WindowsでもMacでも手順は同じです。USBケーブルを使う場合、WindowsではiTunesの代わりにAppleデバイスアプリを使えます。</p></details>
+  <details><summary>ケーブルなしで転送できますか？</summary><p>はい。Wi-Fi転送かクラウドを使えば、ケーブルは不要です。Wi-Fi転送では、iPhoneとパソコンを同じWi-Fiにつなぎます。</p></details>
+  <details><summary>転送した音声はインターネットにアップロードされますか？</summary><p>Wi-Fi転送ではアップロードされません。ファイルはパソコンからiPhoneへ、ローカルネットワークの中で直接送られます。アカウントの登録も不要です。</p></details>
+  <details><summary>フォルダごと取り込めますか？</summary><p>はい。Wi-Fi転送でも「ファイル」からの読み込みでも、フォルダの構成を保ったまま取り込めます。複数のファイルに分かれた本も、1つのアルバムにまとまります。</p></details>
+  <details><summary>どの形式のファイルを入れられますか？</summary><p>EarMemoはMP3、M4A、M4B、AAC、FLAC、WAV、AIFF、CAFに対応しています。MP4、MOV、M4Vの動画は、音声だけを再生します。</p></details>
+  <details><summary>ファイルの大きさや数に制限はありますか？</summary><p>Wi-Fi転送では、1ファイル4GBまで、1回に2,000ファイルまでです。無料版でも読み込める数に制限はありません。聴けるのは同時に1アルバム、音声は累計10本までで、その10本は何度でも聴き直せます。Proは買い切りです。</p></details>
 
   <div class="cta-box">
     <h2>自分のファイルで試してみる</h2>
