@@ -36,4 +36,4 @@ EarMemo Proが自動で有効になります。操作も追加の支払いも不
 - プライバシー：https://earmemo.app/ja/privacy
 
 EarMemoは手元の音声を再生するiOSアプリです。似た名前のAI学習・暗記サービスとは
-無関係で、AI機能や独自サーバーはありません。購入処理はAppleのStoreKitが担当します。
+無関係で、AI機能やアプリのサーバーはありません。購入処理はAppleのStoreKitが担当します。
